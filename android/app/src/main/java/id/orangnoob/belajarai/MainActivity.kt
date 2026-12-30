@@ -112,7 +112,11 @@ class MainActivity : ComponentActivity() {
             }
         }
         webView.webChromeClient = WebChromeClient()
-        webView.loadUrl(START_URL)
+        if (savedInstanceState != null) {
+            webView.restoreState(savedInstanceState)
+        } else {
+            webView.loadUrl(START_URL)
+        }
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
@@ -133,9 +137,6 @@ class MainActivity : ComponentActivity() {
             }
         })
 
-        if (savedInstanceState != null) {
-            webView.restoreState(savedInstanceState)
-        }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
