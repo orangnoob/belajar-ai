@@ -1294,7 +1294,7 @@ function render(opt={}){
   const fn={beranda:viewBeranda,jalur:viewJalur,materi:viewMateri,glosarium:viewGlosarium,assessment:viewAssessment}[S.view];
   main.innerHTML=fn();
   document.body.classList.toggle('quiz-active',S.view==='assessment'&&!!S.ses&&!S.ses.finished&&S.inQuiz);
-  if(S.view!==lastView);
+  if(S.view!==lastView){
     const v=main.firstElementChild;
     if(v&&!RM){ v.style.animation='none'; void v.offsetWidth; v.style.animation=''; }
   }
