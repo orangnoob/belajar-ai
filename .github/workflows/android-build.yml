@@ -44,9 +44,13 @@ jobs:
 
       - name: Set app version
         shell: bash
+        env:
+          RELEASE_TRIGGER: ${{ github.event.head_commit.message || '' }}
         run: |
           if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
             VERSION_NAME="${GITHUB_REF_NAME#v}"
+          elif [[ "$RELEASE_TRIGGER" == *"[release v1.1.0]"* ]]; then
+            VERSION_NAME="1.1.0"
           else
             VERSION_NAME="1.0.0"
           fi
@@ -81,10 +85,10 @@ jobs:
 
       # Only version tags publish a stable GitHub Release.
       - name: Publish versioned GitHub Release
-        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        if: github.event_name == 'push' && (startsWith(github.ref, 'refs/tags/v') || contains(github.event.head_commit.message, '[release v1.1.0]'))
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ github.ref_name }}
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || 'v1.1.0' }}
           target_commitish: ${{ github.sha }}
           name: Belajar AI ${{ env.VERSION_NAME }}
           prerelease: false
