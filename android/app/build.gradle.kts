@@ -17,6 +17,8 @@ android {
 
     buildTypes {
         release {
+            // Same sideload signing approach as KeepLife; replace before Play Store publication.
+            signingConfig = signingConfigs.getByName("debug")
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
