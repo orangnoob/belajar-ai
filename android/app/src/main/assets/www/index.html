@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#10120f">
+<meta name="description" content="AI Lab — platform belajar Artificial Intelligence bertahap: 3 level, 12 materi, 18 soal assessment, dan glosarium 33 istilah.">
+<title>AI Lab — Platform Belajar AI</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310120f'/%3E%3Cg stroke='%23dcfb86' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M32 14v36M47.6 23 16.4 41M16.4 23l31.2 18'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --bg:#10120f; --s1:#171a14; --s2:#1d2119; --s3:#242a20;
+  --line:#2b3027; --line2:#3a4232;
+  --tx:#f3f4ed; --tx2:#c3c9ba; --tx3:#98a08e;
+  --acid:#dcfb86; --acid-hi:#ecffb5; --ink:#151b0b;
+  --pemula:#dcfb86; --menengah:#cbbcff; --mahir:#a0e7df;
+  --good:#8fd9a0; --bad:#f0907d; --warn:#e6c26a; --info:#9db8f0;
+  --hh:64px; --r:12px;
+  --sans:'Space Grotesk',system-ui,sans-serif;
+  --mono:'Space Mono',ui-monospace,SFMono-Regular,monospace;
+}
+@media (max-width:760px){:root{--hh:102px}}
+
+/* ============ BASE ============ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--tx);
+  font:400 16px/1.6 var(--sans);
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+}
+::selection{background:var(--acid);color:var(--ink)}
+img,svg{display:block}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input{font:inherit;color:inherit}
+:focus-visible{outline:1.5px solid currentColor;outline-offset:3px;border-radius:4px}
+::-webkit-scrollbar{width:10px;height:8px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:#333b2c;border-radius:8px;border:2px solid var(--bg)}
+::-webkit-scrollbar-thumb:hover{background:#4c5740}
+*{scrollbar-width:thin;scrollbar-color:#333b2c var(--bg)}
+
+.mono{font-family:var(--mono)}
+.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic.sm{width:15px;height:15px}
+.ic.lg{width:22px;height:22px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+@media(min-width:760px){.wrap{padding:0 40px}}
+.skip{position:fixed;left:16px;top:-60px;z-index:99;background:var(--acid);color:var(--ink);padding:10px 16px;border-radius:8px;font-weight:700;font-size:14px;transition:top .2s}
+.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+
+/* ============ HEADER ============ */
+.hdr{position:fixed;inset:0 0 auto;z-index:50;background:rgba(16,18,15,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hdr-in{display:flex;align-items:center;gap:28px;min-height:64px}
+.brand{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:700;letter-spacing:-.03em;min-height:44px}
+.brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--acid);color:var(--ink)}
+.brand-mark .ic{width:19px;height:19px;stroke-width:2}
+.brand em{font-style:normal;color:var(--acid);margin-left:-6px}
+.nav{display:flex;gap:26px;margin-left:auto}
+.nav button{position:relative;min-height:64px;font-size:14px;font-weight:600;color:var(--tx2);letter-spacing:-.01em;transition:color .18s}
+.nav button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--acid);transform:scaleX(0);transform-origin:left;transition:transform .22s cubic-bezier(.2,.7,.2,1)}
+.nav button:hover{color:var(--tx)}
+.nav button[aria-current="page"]{color:var(--acid)}
+.nav button[aria-current="page"]::after{transform:scaleX(1)}
+.chip{display:flex;align-items:center;gap:9px;padding:7px 13px;border:1px solid var(--line);border-radius:99px;font-family:var(--mono);font-size:12px;color:var(--tx2);transition:border-color .18s;min-height:36px}
+.chip:hover{border-color:var(--line2)}
+.chip svg{width:20px;height:20px}
+.chip .ring-bg{stroke:var(--line2)}
+.chip .ring-fg{stroke:var(--acid);transition:stroke-dashoffset .6s cubic-bezier(.2,.7,.2,1)}
+.chip b{color:var(--acid);font-weight:700}
+.chip span.lbl{color:var(--tx3)}
+@media(max-width:760px){
+  .hdr-in{flex-wrap:wrap;gap:0 16px;padding-top:8px}
+  .brand{min-height:46px;font-size:18px}
+  .chip{margin-left:auto}
+  .chip span.lbl{display:none}
+  .nav{order:3;width:calc(100% + 40px);margin:0 -20px;padding:0 20px;gap:22px;overflow-x:auto;scrollbar-width:none}
+  .nav::-webkit-scrollbar{height:0}
+  .nav button{min-height:46px;font-size:13.5px;white-space:nowrap}
+}
+
+/* ============ BUTTONS ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 20px;border-radius:10px;font-size:14px;font-weight:700;letter-spacing:-.01em;transition:background .16s,border-color .16s,color .16s,transform .12s;text-decoration:none}
+.btn:active{transform:scale(.975)}
+.btn .ic{transition:transform .18s}
+.btn:hover .ic.shift{transform:translateX(3px)}
+.btn:hover .ic.lift{transform:translate(2px,-2px)}
+.btn.pri{background:var(--acid);color:var(--ink)}
+.btn.pri:hover{background:var(--acid-hi)}
+.btn.sec{border:1px solid var(--line2);color:var(--tx)}
+.btn.sec:hover{background:var(--s2);border-color:#4a5440}
+.btn.ghost{color:var(--acid);padding:0 10px;min-height:40px}
+.btn.ghost:hover{color:var(--acid-hi)}
+.btn.mute{color:var(--tx3);font-weight:600;padding:0 10px;min-height:40px}
+.btn.mute:hover{color:var(--bad)}
+.btn.sm{min-height:38px;padding:0 14px;font-size:13px}
+.btn.big{min-height:50px;padding:0 26px;font-size:15px}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.btn.block{width:100%}
+
+/* ============ TYPE / SECTIONS ============ */
+main{padding-top:var(--hh)}
+.view{padding:34px 0 0;animation:vin .3s cubic-bezier(.2,.7,.2,1) both}
+@keyframes vin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.eyebrow{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--acid);display:flex;align-items:center;gap:8px}
+.sec{margin-top:76px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px;margin-top:14px}
+.sec-head h2{font-size:clamp(26px,3.2vw,32px);font-weight:700;letter-spacing:-.035em;line-height:1.1}
+.sec-head .sub{margin-top:8px;font-size:14.5px;color:var(--tx2);max-width:52ch}
+.page-h1{font-size:clamp(30px,4.5vw,42px);font-weight:700;letter-spacing:-.04em;line-height:1.05;margin-top:12px}
+.page-sub{margin-top:12px;color:var(--tx2);font-size:15.5px;max-width:62ch}
+.dot{width:7px;height:7px;border-radius:99px;flex:none}
+kbd{font-family:var(--mono);font-size:11px;color:var(--tx2);border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;padding:2px 6px;background:var(--s1)}
+
+/* reveal */
+[data-reveal]{opacity:0;transform:translateY(16px);transition:opacity .55s cubic-bezier(.2,.7,.2,1),transform .55s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+[data-reveal].in{opacity:1;transform:none}
+
+/* ============ HERO ============ */
+.hero{position:relative;overflow:hidden;border-radius:18px;background:#181f12;border:1px solid #37422a;display:flex}
+.hero-copy{position:relative;z-index:2;padding:clamp(28px,5vw,56px);max-width:640px}
+.hero h1{margin-top:22px;font-size:clamp(2.45rem,5.6vw,4.5rem);font-weight:700;line-height:.98;letter-spacing:-.055em}
+.hero h1 span{color:var(--acid)}
+.hero .lead{margin-top:20px;font-size:clamp(15px,1.6vw,17px);color:var(--tx2);max-width:46ch}
+.hero-cta{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
+.hero-meta{margin-top:26px;font-family:var(--mono);font-size:12px;color:var(--tx3);display:flex;flex-wrap:wrap;gap:6px 14px}
+.hero-meta b{color:var(--tx2);font-weight:400}
+.hero-orb{position:absolute;inset:0 0 0 auto;width:47%;z-index:1;transition:transform .5s cubic-bezier(.2,.6,.2,1);transform:translate(calc(var(--px,0)*10px),calc(var(--py,0)*8px))}
+.hero-orb svg{width:100%;height:100%}
+.spin{transform-box:fill-box;transform-origin:center;animation:rot 90s linear infinite}
+.spin-rev{transform-box:fill-box;transform-origin:center;animation:rot 150s linear infinite reverse}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pul 3.2s ease-in-out infinite}
+.tw{animation:tw 4s ease-in-out infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+@keyframes pul{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.7}}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.25}}
+@media(max-width:880px){
+  .hero{flex-direction:column}
+  .hero-orb{position:relative;width:100%;height:170px;order:2;border-top:1px solid #2c3620;transform:none!important}
+  .hero-orb svg{object-fit:cover}
+}
+
+/* ============ STATS STRIP ============ */
+.stats{margin-top:18px;display:grid;grid-template-columns:repeat(3,1fr);background:var(--s1);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stat{display:flex;align-items:center;gap:16px;padding:20px 24px}
+.stat + .stat{border-left:1px solid var(--line)}
+.stat .ic{width:20px;height:20px;color:var(--acid)}
+.stat .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--tx3)}
+.stat .val{font-size:27px;font-weight:700;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums}
+.stat .val small{font-size:15px;color:var(--tx3);font-weight:500}
+.flow{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;color:var(--tx3)}
+.flow .ic{width:13px;height:13px;color:var(--line2)}
+.flow b{color:var(--tx2);font-weight:400}
+@media(max-width:680px){
+  .stats{grid-template-columns:1fr}
+  .stat{padding:15px 20px}
+  .stat + .stat{border-left:0;border-top:1px solid var(--line)}
+  .stat .val{font-size:22px}
+}
+
+/* ============ TABS (underline) ============ */
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.tabs::-webkit-scrollbar{height:0}
+.tabs button{position:relative;min-height:42px;padding:0 13px;font-size:13.5px;font-weight:600;color:var(--tx3);white-space:nowrap;transition:color .16s}
+.tabs button::after{content:"";position:absolute;left:10px;right:10px;bottom:4px;height:2px;background:var(--acid);transform:scaleX(0);transition:transform .2s cubic-bezier(.2,.7,.2,1)}
+.tabs button:hover{color:var(--tx2)}
+.tabs button[aria-pressed="true"]{color:var(--acid)}
+.tabs button[aria-pressed="true"]::after{transform:scaleX(1)}
+.tabs .cnt{font-family:var(--mono);font-size:10.5px;color:var(--tx3);margin-left:5px}
+.tabs button[aria-pressed="true"] .cnt{color:var(--acid)}
+
+/* ============ MODULE CARDS ============ */
+.mods{margin-top:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.mod{display:flex;flex-direction:column;background:var(--s1);border:1px solid var(--line);border-radius:15px;padding:24px;cursor:pointer;transition:border-color .2s,transform .2s,background .2s}
+.mod:hover{border-color:var(--line2);background:#1a1e17;transform:translateY(-3px)}
+.mod-top{display:flex;align-items:center;justify-content:space-between}
+.mod-ic{display:grid;place-items:center;width:42px;height:42px;border-radius:11px;background:var(--s3)}
+.mod-ic .ic{width:21px;height:21px}
+.lvl{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.mod-tag{margin-top:22px;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--tx3)}
+.mod h3{margin-top:8px;font-size:20px;font-weight:700;letter-spacing:-.025em;line-height:1.2}
+.mod .intro{margin-top:9px;font-size:14px;line-height:1.65;color:var(--tx2);flex:1}
+.mod-bar{margin-top:18px;height:3px;border-radius:99px;background:var(--s3);overflow:hidden}
+.mod-bar i{display:block;height:100%;border-radius:99px;background:var(--acid);transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.mod-foot{margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--tx3)}
+.mod-foot .meta{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11.5px}
+.mod-foot .ic{width:13px;height:13px}
+.jalur-foot{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:12px;color:var(--tx3)}
+
+/* ============ CTA BAND ============ */
+.band{margin-top:76px;background:#181f12;border:1px solid #37422a;border-radius:16px;padding:clamp(24px,4vw,40px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.band h2{font-size:clamp(21px,2.6vw,27px);font-weight:700;letter-spacing:-.03em}
+.band p{margin-top:7px;font-size:14px;color:var(--tx2)}
+.band .mono-note{font-family:var(--mono);font-size:11.5px;color:var(--tx3);margin-top:10px}
+
+/* ============ MATERI ============ */
+.mat-head{margin-top:22px}
+.mat-meta{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;font-family:var(--mono);font-size:12px;color:var(--tx3)}
+.mat-meta .ic{width:14px;height:14px}
+.mat-meta span{display:flex;align-items:center;gap:7px}
+.mat-track{margin-top:14px;height:4px;border-radius:99px;background:var(--s3);overflow:hidden;max-width:420px}
+.mat-track i{display:block;height:100%;background:var(--acid);border-radius:99px;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.mat{display:grid;grid-template-columns:258px 1fr;gap:48px;margin-top:36px;align-items:start}
+.rail{position:sticky;top:calc(var(--hh) + 24px)}
+.rail-t{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--tx3);margin:0 0 10px 12px}
+.rail-mod{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;border-radius:10px;font-size:13.5px;font-weight:600;color:var(--tx2);transition:background .15s,color .15s}
+.rail-mod:hover{background:var(--s1)}
+.rail-mod.on{background:var(--s2);color:var(--tx)}
+.rail-mod .fr{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--tx3)}
+.rail-mod.on .fr{color:var(--acid)}
+.rail-hr{height:1px;background:var(--line);margin:16px 0}
+.rail-les{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 12px;border-radius:10px;font-size:13px;color:var(--tx3);transition:background .15s,color .15s}
+.rail-les:hover{background:var(--s1);color:var(--tx2)}
+.rail-les.active{color:var(--acid)}
+.rail-les.done .rl-ic{color:var(--good)}
+.rail-les .rl-ic{display:grid;place-items:center;color:var(--line2)}
+.rail-les .rl-ic .ic{width:15px;height:15px}
+.rail-les .min{margin-left:auto;font-family:var(--mono);font-size:10.5px}
+.rail-nav{display:flex;gap:8px;margin-top:18px}
+.chips{display:none;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none;margin-top:22px}
+.chips::-webkit-scrollbar{height:0}
+.chip-les{display:flex;align-items:center;gap:7px;flex:none;padding:9px 14px;border:1px solid var(--line);border-radius:99px;font-size:12.5px;font-weight:600;color:var(--tx2);min-height:38px}
+.chip-les .ic{width:14px;height:14px;color:var(--tx3)}
+.chip-les.done{border-color:#3d4a30;color:var(--acid)}
+.chip-les.done .ic{color:var(--good)}
+.lesson{padding:34px 0 38px;scroll-margin-top:calc(var(--hh) + 20px)}
+.lesson + .lesson{border-top:1px solid var(--line)}
+.lesson:first-child{padding-top:6px}
+.lesson .eyebrow{color:var(--tx3)}
+.lesson h2{margin-top:10px;font-size:clamp(21px,2.4vw,25px);font-weight:700;letter-spacing:-.03em}
+.lesson p{margin-top:14px;font-size:15.5px;line-height:1.75;color:var(--tx2);max-width:66ch}
+.points{margin:20px 0 0;padding:4px 0 4px 20px;border-left:2px solid var(--acid);list-style:none;max-width:62ch}
+.points li{position:relative;padding:5px 0 5px 16px;font-size:14px;line-height:1.6;color:var(--tx2)}
+.points li::before{content:"";position:absolute;left:0;top:14px;width:7px;height:2px;background:var(--acid)}
+.points .pt{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--tx3);display:block;padding:0 0 4px 16px;text-transform:uppercase}
+.points .pt::before{display:none}
+.terms{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:12.5px}
+.terms .tl{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--tx3)}
+.term{font-family:var(--mono);font-size:12px;color:var(--acid);text-decoration:underline dotted;text-underline-offset:4px;padding:6px 0;transition:color .15s}
+.term:hover{color:var(--acid-hi)}
+.mark{margin-top:24px;display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 18px;border:1px solid var(--line2);border-radius:10px;font-size:13.5px;font-weight:700;color:var(--tx2);transition:all .18s}
+.mark:hover{background:var(--s2);color:var(--tx)}
+.mark.on{border-color:#3d4a30;background:rgba(143,217,160,.08);color:var(--good)}
+.mat-end{padding:28px 0 8px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:920px){
+  .mat{grid-template-columns:1fr;gap:0}
+  .rail{display:none}
+  .chips{display:flex}
+}
+
+/* ============ GLOSARIUM ============ */
+.gtools{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.gsearch{flex:1;min-width:220px;max-width:440px}
+.gsearch input{width:100%;min-height:46px;background:var(--s1);border:1px solid var(--line);border-radius:10px;padding:0 16px;font-size:14.5px;color:var(--tx);transition:border-color .18s}
+.gsearch input::placeholder{color:var(--tx3)}
+.gsearch input:hover{border-color:var(--line2)}
+.gsearch input:focus{outline:none;border-color:var(--acid)}
+.gcount{font-family:var(--mono);font-size:12px;color:var(--tx3)}
+.glist{margin-top:14px}
+.grow{display:grid;grid-template-columns:220px 1fr;gap:8px 24px;padding:17px 4px;border-bottom:1px solid var(--line)}
+.grow:first-child{border-top:1px solid var(--line)}
+.gterm{display:flex;align-items:baseline;gap:9px;font-size:15.5px;font-weight:700;letter-spacing:-.015em}
+.gterm .dot{align-self:center}
+.gdef{font-size:14px;line-height:1.65;color:var(--tx2)}
+mark{background:rgba(220,251,134,.22);color:var(--acid-hi);border-radius:3px;padding:0 2px}
+.gempty{padding:56px 0;text-align:center;color:var(--tx3)}
+.gempty .ic{width:28px;height:28px;margin:0 auto 14px;color:var(--line2)}
+.gempty p{font-size:14.5px}
+.gempty .btn{margin-top:16px}
+@media(max-width:680px){.grow{grid-template-columns:1fr;gap:5px}}
+
+/* ============ ASSESSMENT LANDING ============ */
+.as{display:grid;grid-template-columns:1fr 320px;gap:48px;margin-top:30px;align-items:start}
+.cfg-t{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--tx3);margin:26px 0 8px}
+.modes{display:grid;gap:10px;max-width:520px}
+.mode{position:relative;display:flex;gap:14px;align-items:flex-start;padding:15px 17px;border:1px solid var(--line);border-radius:12px;cursor:pointer;transition:border-color .16s,background .16s}
+.mode:hover{border-color:var(--line2);background:var(--s1)}
+.mode:has(input:checked){border-color:rgba(220,251,134,.55);background:rgba(220,251,134,.05)}
+.mode:has(input:focus-visible){outline:1.5px solid var(--acid);outline-offset:3px}
+.mode .ic{margin-top:2px;color:var(--tx3)}
+.mode:has(input:checked) .ic{color:var(--acid)}
+.mode b{display:block;font-size:14.5px;letter-spacing:-.01em}
+.mode small{display:block;margin-top:3px;font-size:13px;line-height:1.5;color:var(--tx3)}
+.mode .radio{margin-left:auto;margin-top:3px;width:16px;height:16px;border-radius:99px;border:1.5px solid var(--line2);flex:none;display:grid;place-items:center;transition:border-color .16s}
+.mode:has(input:checked) .radio{border-color:var(--acid)}
+.mode:has(input:checked) .radio::after{content:"";width:8px;height:8px;border-radius:99px;background:var(--acid)}
+.as-start{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.as-hint{font-family:var(--mono);font-size:11.5px;color:var(--tx3);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.resume{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px 17px;border:1px solid #3d4a30;background:rgba(220,251,134,.05);border-radius:12px;font-size:13.5px;color:var(--tx2);max-width:560px}
+.resume .ic{color:var(--acid)}
+.resume .grow-txt{flex:1;min-width:180px}
+.rec{background:var(--s1);border:1px solid var(--line);border-radius:15px;padding:24px}
+.rec-t{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--tx3)}
+.rec-best{margin-top:14px;font-size:44px;font-weight:700;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.rec-best small{font-size:16px;color:var(--tx3);font-weight:500;letter-spacing:0}
+.rec-rows{margin-top:16px;display:grid;gap:8px;font-size:13px;color:var(--tx2)}
+.rec-rows div{display:flex;justify-content:space-between}
+.rec-rows b{font-family:var(--mono);font-weight:400;color:var(--tx)}
+.rec-hr{height:1px;background:var(--line);margin:18px 0 14px}
+.hist{display:grid}
+.hist-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+.hist-row:last-child{border-bottom:0}
+.hist-row .hd{font-family:var(--mono);font-size:10.5px;color:var(--tx3);flex:none}
+.hist-row .hl{flex:1;color:var(--tx2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hist-row .hl small{color:var(--tx3)}
+.hist-row .hs{font-family:var(--mono);font-weight:700;font-size:12.5px}
+.hs.good{color:var(--good)}.hs.mid{color:var(--warn)}.hs.low{color:var(--bad)}
+.rec-empty{font-size:13px;line-height:1.6;color:var(--tx3)}
+@media(max-width:920px){.as{grid-template-columns:1fr;gap:32px}.rec{max-width:560px}}
+
+/* ============ QUIZ ============ */
+.quiz{max-width:760px;margin:0 auto}
+.q-top{display:flex;align-items:center;gap:14px;scroll-margin-top:calc(var(--hh) + 16px)}
+.q-top .pos{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--tx2)}
+.q-mode{margin-left:auto;display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--tx3)}
+.q-mode .ic{width:14px;height:14px}
+.q-mode b{color:var(--tx);font-weight:400;font-variant-numeric:tabular-nums}
+.q-track{margin-top:14px;height:3px;background:var(--s3);border-radius:99px;overflow:hidden}
+.q-track i{display:block;height:100%;background:var(--acid);border-radius:99px;transition:width .4s cubic-bezier(.2,.7,.2,1)}
+.dots{margin-top:16px;display:flex;flex-wrap:wrap;gap:7px}
+.dots button{width:26px;height:26px;border-radius:8px;font-family:var(--mono);font-size:10.5px;color:var(--tx3);border:1px solid var(--line);transition:all .15s;display:grid;place-items:center}
+.dots button:hover:not([disabled]){border-color:var(--line2);color:var(--tx2)}
+.dots button.ans{background:var(--s3);color:var(--tx2);border-color:transparent}
+.dots button.cur{border-color:var(--acid);color:var(--acid)}
+.dots button.good{background:rgba(143,217,160,.14);color:var(--good);border-color:transparent}
+.dots button.bad{background:rgba(240,144,125,.13);color:var(--bad);border-color:transparent}
+.dots button[disabled]{opacity:.35;cursor:default}
+.q-card{margin-top:26px}
+.q-lvl{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.q-text{margin-top:12px;font-size:clamp(19px,2.6vw,23px);font-weight:600;letter-spacing:-.02em;line-height:1.4;max-width:34ch}
+.opts{margin-top:22px;display:grid;gap:10px}
+.opt{position:relative;display:flex;align-items:center;gap:14px;min-height:54px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;cursor:pointer;font-size:15px;line-height:1.5;color:var(--tx2);transition:border-color .15s,background .15s,opacity .2s}
+.opt:hover{border-color:var(--line2);background:var(--s1)}
+.opt .key{display:grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--s3);font-family:var(--mono);font-size:11.5px;color:var(--tx3);flex:none;transition:all .15s}
+.opt .txt{flex:1}
+.opt .st{color:var(--line2);display:grid;place-items:center}
+.opt .st .ic{width:19px;height:19px}
+.opt:has(input:checked){border-color:rgba(220,251,134,.6);background:rgba(220,251,134,.05);color:var(--tx)}
+.opt:has(input:checked) .key{background:var(--acid);color:var(--ink);font-weight:700}
+.opt:has(input:checked) .st{color:var(--acid)}
+.opt:has(input:focus-visible){outline:1.5px solid var(--acid);outline-offset:3px}
+.opt.good{border-color:rgba(143,217,160,.6)!important;background:rgba(143,217,160,.08)!important;color:var(--tx)!important}
+.opt.good .key{background:var(--good)!important;color:var(--ink)!important}
+.opt.good .st{color:var(--good)!important}
+.opt.bad{border-color:rgba(240,144,125,.55)!important;background:rgba(240,144,125,.07)!important}
+.opt.bad .key{background:var(--bad)!important;color:var(--ink)!important}
+.opt.bad .st{color:var(--bad)!important}
+.opt.dim{opacity:.5}
+.opt.lock{cursor:default}
+.explain{margin-top:16px;padding:16px 18px;border-radius:12px;background:var(--s1);border-left:2px solid var(--good);animation:xin .32s cubic-bezier(.2,.7,.2,1) both}
+.explain.bad{border-left-color:var(--bad)}
+@keyframes xin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.explain .xt{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--good);display:flex;align-items:center;gap:8px}
+.explain.bad .xt{color:var(--bad)}
+.explain .ans-line{margin-top:9px;font-size:13.5px;color:var(--tx)}
+.explain .ans-line b{color:var(--good)}
+.explain p{margin-top:8px;font-size:14px;line-height:1.7;color:var(--tx2)}
+.q-foot{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.q-foot .sp{flex:1}
+.q-hint{font-family:var(--mono);font-size:11px;color:var(--tx3);display:flex;gap:7px;align-items:center}
+.q-note{width:100%;font-family:var(--mono);font-size:11.5px;color:var(--warn);display:flex;align-items:center;gap:8px}
+@media(max-width:680px){.q-hint{display:none}.q-foot .btn{flex:1;min-width:140px}}
+
+/* ============ RESULTS ============ */
+.res{max-width:820px;margin:0 auto}
+.res-grid{display:grid;grid-template-columns:170px 1fr;gap:36px;align-items:center;margin-top:28px}
+.ring-wrap{position:relative;width:160px;height:160px}
+.ring-wrap svg{width:160px;height:160px;transform:rotate(-90deg)}
+.ring-bg{stroke:var(--s3)}
+.ring-fg{transition:stroke-dashoffset 1s cubic-bezier(.2,.7,.2,1)}
+.ring-c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring-c .pc{font-family:var(--mono);font-size:34px;font-weight:700;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.ring-c .pl{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--tx3);margin-top:6px}
+.res-info h2{font-size:clamp(22px,3vw,28px);font-weight:700;letter-spacing:-.03em}
+.res-line{margin-top:9px;font-size:14px;color:var(--tx2)}
+.res-line .mono{font-size:12.5px;color:var(--tx3)}
+.lvbars{margin-top:20px;display:grid;gap:11px;max-width:420px}
+.lvbar{display:grid;grid-template-columns:88px 1fr 44px;align-items:center;gap:12px;font-size:12.5px}
+.lvbar .ln{display:flex;align-items:center;gap:7px;color:var(--tx2)}
+.lvbar .tr{height:5px;background:var(--s3);border-radius:99px;overflow:hidden}
+.lvbar .tr i{display:block;height:100%;border-radius:99px;transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.lvbar .ct{font-family:var(--mono);font-size:11px;color:var(--tx3);text-align:right}
+.res-cta{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
+.rev-t{margin-top:44px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--tx3)}
+.rev{border-bottom:1px solid var(--line)}
+.rev:first-of-type{border-top:1px solid var(--line);margin-top:12px}
+.rev summary{display:flex;align-items:center;gap:13px;padding:15px 4px;cursor:pointer;list-style:none;font-size:14.5px;font-weight:600;letter-spacing:-.01em;line-height:1.45;transition:color .15s}
+.rev summary::-webkit-details-marker{display:none}
+.rev summary:hover{color:var(--acid-hi)}
+.rev summary .ri{flex:none;display:grid;place-items:center}
+.rev summary .ri.ok{color:var(--good)}
+.rev summary .ri.no{color:var(--bad)}
+.rev summary .qn{font-family:var(--mono);font-size:11px;color:var(--tx3);flex:none}
+.rev summary .qt{flex:1}
+.rev summary .chev{color:var(--tx3);transition:transform .2s}
+.rev[open] summary .chev{transform:rotate(180deg)}
+.rev-body{padding:2px 4px 20px 44px;font-size:13.5px;line-height:1.7;color:var(--tx2)}
+.rev-body .ra{display:flex;gap:8px;align-items:baseline;margin-top:4px}
+.rev-body .ra .tag{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3);flex:none;width:88px}
+.rev-body .ra.ok{color:var(--good)}
+.rev-body .ra.no{color:var(--bad)}
+.rev-body .ex{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);color:var(--tx2)}
+@media(max-width:680px){
+  .res-grid{grid-template-columns:1fr;justify-items:center;text-align:center;gap:24px}
+  .lvbars{margin-left:auto;margin-right:auto;width:100%}
+  .res-cta{justify-content:center}
+  .rev-body{padding-left:4px}
+}
+
+/* ============ TOASTS ============ */
+.toasts{position:fixed;left:20px;bottom:20px;z-index:80;display:flex;flex-direction:column;gap:9px;max-width:min(400px,calc(100vw - 32px))}
+.toast{display:flex;align-items:center;gap:12px;background:#1e231a;border:1px solid var(--line2);border-radius:12px;padding:13px 16px;font-size:13.5px;line-height:1.5;color:var(--tx2);animation:tin .3s cubic-bezier(.2,.7,.2,1) both;box-shadow:0 8px 28px rgba(0,0,0,.4)}
+.toast .ic{color:var(--acid)}
+.toast.out{animation:tout .25s ease both}
+.toast button{flex:none;font-weight:700;font-size:13px;color:var(--acid);padding:6px 4px}
+.toast button:hover{color:var(--acid-hi)}
+@keyframes tin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes tout{to{opacity:0;transform:translateY(8px)}}
+@media(max-width:680px){.toasts{left:16px;right:16px;bottom:16px;max-width:none}}
+
+/* ============ FOOTER ============ */
+.footer{margin-top:84px;border-top:1px solid var(--line);padding:26px 0 40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:var(--tx3)}
+.footer .fb{display:flex;align-items:center;gap:9px;font-weight:700;color:var(--tx2)}
+.footer .fb .ic{width:15px;height:15px;color:var(--acid)}
+.footer .fn{font-family:var(--mono);font-size:11px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  [data-reveal]{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ ICON SET (monochrome, stroke 1.75) ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 6v12"/><path d="M17.196 9 6.804 15"/><path d="m6.804 9 10.392 6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></symbol>
+    <symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.3 2.3 2.3 4.7-5"/></symbol>
+    <symbol id="i-circle-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 8.5 4.7-8.5 4.7L3.5 6.7z"/><path d="m3.5 12 8.5 4.7 8.5-4.7"/><path d="m3.5 17 8.5 4.7 8.5-4.7"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 1.9"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-retry" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20v-6"/><path d="M11 20V6"/><path d="M17 20v-9"/><path d="M3 20h18"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.7 13.8-1.2 7.2 4.5-2.7 4.5 2.7-1.2-7.2"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 10-12h-7z"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M10 2v6.3L4.6 17.6A2 2 0 0 0 6.4 21h11.2a2 2 0 0 0 1.8-3.4L14 8.3V2"/><path d="M8.5 2h7"/><path d="M7.5 15h9"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="m6 6 1 14a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-14"/><path d="M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#konten">Lewati ke konten</a>
+
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <button class="brand" data-action="nav" data-view="beranda" aria-label="AI Lab — beranda">
+      <span class="brand-mark"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg></span>
+      AI&nbsp;<em>Lab</em>
+    </button>
+    <nav class="nav" aria-label="Navigasi utama" id="nav"></nav>
+    <button class="chip" data-action="nav" data-view="jalur" title="Lihat progres belajar" id="hdr-chip"></button>
+  </div>
+</header>
+
+<main id="konten" class="wrap" tabindex="-1"></main>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<noscript><div style="padding:120px 24px;text-align:center;font-family:sans-serif">AI Lab membutuhkan JavaScript untuk berjalan. Aktifkan JavaScript lalu muat ulang halaman.</div></noscript>
+
+<script>
+'use strict';
+/* ================================================================
+   AI LAB — vanilla SPA. State lokal, progres tersimpan di perangkat.
+================================================================ */
+const $  = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const RM   = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FINE = matchMedia('(hover:hover) and (pointer:fine)').matches;
+const esc  = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic   = (n,c='') => `<svg class="ic ${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]} return a; };
+const fmtMS = ms => { const s=Math.floor(ms/1000); return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); };
+const fmtDate = t => new Intl.DateTimeFormat('id-ID',{day:'2-digit',month:'short'}).format(t)+' '+new Intl.DateTimeFormat('id-ID',{hour:'2-digit',minute:'2-digit'}).format(t);
+
+/* ---------------- DATA ---------------- */
+const LEVELS = [
+  {label:'Pemula',   c:'#dcfb86'},
+  {label:'Menengah', c:'#cbbcff'},
+  {label:'Mahir',    c:'#a0e7df'},
+];
+
+const MODULES = [
+{ lv:0, title:'Fondasi Artificial Intelligence', tag:'DASAR AI', icon:'spark', time:25,
+  intro:'Kenali konsep dasar AI, cara kerjanya, dan perannya dalam kehidupan sehari-hari — tanpa jargon yang tidak perlu.',
+  lessons:[
+  { t:'Apa itu artificial intelligence?', min:6,
+    p:['Artificial intelligence (AI) adalah bidang yang membangun sistem untuk mengerjakan tugas yang biasanya menuntut kecerdasan manusia: mengenali pola, memahami bahasa, mengambil keputusan. Contoh paling dekat adalah filter spam yang mempelajari ciri email mengganggu dari ribuan contoh.',
+       'Penting membedakan narrow AI dan general AI. Semua AI yang dipakai hari ini adalah narrow AI — sangat terampil pada satu tugas, tetapi tidak bisa begitu saja mengerjakan tugas lain. Filter spam tidak "membaca" seperti manusia; ia mengenali pola statistik yang berguna.'],
+    pts:['AI = sistem untuk tugas "cerdas": persepsi, bahasa, keputusan.','AI hari ini adalah narrow AI: hebat di tugas spesifik, bukan pemahaman umum.','Nilai AI datang dari pola yang berguna, bukan dari kesan "seperti manusia".'],
+    terms:['Artificial intelligence','Narrow AI','Dataset'] },
+  { t:'AI, machine learning, deep learning', min:6,
+    p:['Bayangkan tiga lingkaran bersarang. AI adalah lingkaran terluar: semua teknik yang membuat mesin berperilaku cerdas, termasuk aturan yang ditulis manual. Machine learning ada di dalamnya: sistem yang mempelajari pola dari data, bukan dari aturan eksplisit.',
+       'Deep learning adalah bagian dari ML yang memakai jaringan saraf dengan banyak lapisan. Ia unggul pada data tak terstruktur seperti gambar, suara, dan teks. Tidak semua AI memakai ML, dan tidak semua ML memakai deep learning — memilih teknik adalah soal kecocokan masalah, bukan gengsi.'],
+    pts:['ML belajar pola dari contoh; aturan tidak ditulis satu per satu.','Deep learning = ML dengan jaringan saraf berlapis, kuat untuk teks/gambar/suara.','Teknik paling sederhana yang menyelesaikan masalah adalah pilihan terbaik.'],
+    terms:['Machine learning','Deep learning','Jaringan saraf'] },
+  { t:'Data: bahan bakar setiap model', min:6,
+    p:['Model belajar dari contoh. Dalam supervised learning, setiap contoh berpasangan dengan label — jawaban benar yang ingin diprediksi. Email dengan label "spam/bukan", foto dengan label "kucing/anjing". Model menyesuaikan diri agar prediksinya mendekati label.',
+       'Kualitas mengalahkan kuantitas: data yang salah label, timpang, atau tidak mewakili kondisi nyata akan menghasilkan model yang timpang pula. Jika data latih hanya berisi satu kelompok pengguna, model bisa gagal — atau merugikan — kelompok lain. Bias data menjadi bias model.'],
+    pts:['Label adalah target yang dibandingkan dengan prediksi model.','Data harus mewakili kondisi nyata tempat model dipakai.','Bias pada data diwarisi model; audit data adalah bagian dari pekerjaan AI.'],
+    terms:['Label','Supervised learning','Bias','Dataset'] },
+  { t:'AI di sekitar kita — dan batasnya', min:7,
+    p:['Rekomendasi video, autocomplete keyboard, unlock wajah, estimasi waktu tempuh di peta: semuanya model yang memprediksi sesuatu dari pola. Menyadari "ini prediksi, bukan kepastian" mengubah cara kita memakai produk AI secara sehat.',
+       'Batasnya nyata: model bisa salah dengan sangat percaya diri, mewarisi bias data, dan tidak memahami konteks seperti manusia. Karena itu keputusan berisiko tinggi — kesehatan, hukum, keuangan — membutuhkan verifikasi manusia dan sumber tepercaya, bukan sekadar keluaran model.'],
+    pts:['Sebagian besar AI konsumen adalah mesin prediksi pola.','Keluaran model = prediksi probabilistik, bukan kebenaran terjamin.','Gunakan manusia sebagai pemeriksa akhir untuk keputusan berisiko.'],
+    terms:['Narrow AI','Bias','Halusinasi'] },
+]},
+{ lv:1, title:'Machine Learning', tag:'PEMODELAN', icon:'layers', time:35,
+  intro:'Pelajari bagaimana model belajar dari data, bagaimana mengujinya dengan jujur, dan mengapa model bisa gagal.',
+  lessons:[
+  { t:'Tiga paradigma belajar', min:8,
+    p:['Supervised learning: belajar dari contoh berlabel — klasifikasi spam, prediksi harga. Unsupervised learning: mencari struktur tanpa label — clustering pelanggan, mengurangi dimensi. Reinforcement learning: agen belajar dari hadiah dan penalti melalui coba-coba, seperti menyusun strategi bermain game.',
+       'Memilih paradigma dimulai dari pertanyaan dan data yang tersedia. Punya target jelas dan label? Supervised. Ingin menemukan pola tersembunyi? Unsupervised. Punya lingkungan yang bisa memberi umpan balik? Reinforcement. Banyak sistem nyata menggabungkan ketiganya.'],
+    pts:['Supervised: input → label; tugas prediksi dan klasifikasi.','Unsupervised: struktur tanpa label; clustering & reduksi dimensi.','Reinforcement: kebijakan belajar dari reward di sebuah lingkungan.'],
+    terms:['Supervised learning','Unsupervised learning','Reinforcement learning','Label'] },
+  { t:'Bagaimana model berlatih', min:9,
+    p:['Data mentah diubah menjadi fitur — representasi angka yang bisa diproses model. Model lalu membuat prediksi, menghitung loss (ukuran kesalahan terhadap label), dan memperbarui parameternya sedikit demi sedikit agar loss mengecil. Itulah inti gradient descent.',
+       'Satu putaran melewati seluruh data latih disebut epoch. Learning rate menentukan besar langkah pembaruan: terlalu besar membuat pelatihan tidak stabil, terlalu kecil membuatnya lambat. Feature engineering yang baik sering mengalahkan model yang lebih rumit.'],
+    pts:['Fitur = representasi numerik dari data mentah.','Loss mengukur kesalahan; pelatihan = meminimalkan loss.','Learning rate & epoch adalah tuas utama proses pelatihan.'],
+    terms:['Fitur','Loss function','Gradient descent','Epoch','Learning rate'] },
+  { t:'Evaluasi yang jujur', min:9,
+    p:['Pisahkan data menjadi latih, validasi, dan uji. Data latih membentuk parameter; validasi untuk memilih model dan hyperparameter; data uji disentuh sekali di akhir untuk estimasi kinerja yang jujur. Model yang dinilai pada data yang pernah dilihatnya menipu diri sendiri.',
+       'Akurasi bisa menyesatkan pada data timpang: pendeteksi penyakit yang selalu menjawab "sehat" tampak 99% akurat jika hanya 1% kasus positif. Presisi mengukur seberapa dapat dipercaya alarm positif; recall mengukur seberapa banyak kasus positif yang ditemukan. Pilih metrik sesuai biaya kesalahan.'],
+    pts:['Train membentuk model, validasi memilih, test menilai sekali di akhir.','Akurasi menyesatkan saat kelas timpang.','Presisi = kualitas alarm; recall = jangkauan temuan; pilih sesuai konteks.'],
+    terms:['Data leakage','Presisi','Recall','Overfitting'] },
+  { t:'Overfitting, leakage, dan obatnya', min:9,
+    p:['Overfitting: skor latih tinggi tetapi skor uji jatuh — model menghafal noise, bukan pola. Obatnya: lebih banyak data, regularisasi (L2, dropout), early stopping, atau model yang lebih sederhana. Selalu pantau celah antara skor latih dan validasi.',
+       'Data leakage lebih licik: informasi dari luar data latih menyusup ke pelatihan — misalnya statistik normalisasi dihitung sebelum split, atau fitur yang mengandung "jawaban dari masa depan". Gejalanya justru skor yang terlalu bagus. Audit pipeline, bukan hanya model.'],
+    pts:['Celah latih–uji yang lebar = sinyal overfitting.','Regularisasi & early stopping menahan model agar tidak menghafal.','Skor mencurigakan tinggi? Curigai leakage pada pipeline.'],
+    terms:['Overfitting','Regularisasi','Data leakage','Early stopping'] },
+]},
+{ lv:2, title:'Deep Learning & Generative AI', tag:'AI GENERATIF', icon:'cpu', time:40,
+  intro:'Pahami jaringan saraf, arsitektur Transformer, model generatif, dan cara menilai keluarannya secara kritis.',
+  lessons:[
+  { t:'Jaringan saraf & representasi', min:10,
+    p:['Jaringan saraf menyusun lapisan-lapisan perhitungan. Setiap lapisan mengubah representasi input melalui bobot yang dipelajari; fungsi aktivasi menambahkan non-linearitas sehingga jaringan bisa membentuk pola yang kompleks. Lapisan awal menangkap pola sederhana, lapisan dalam menangkap konsep yang lebih abstrak.',
+       'Embedding adalah contoh kekuatan representasi: kata, gambar, atau pengguna dipetakan ke vektor angka sehingga hal yang mirip berdekatan dalam ruang vektor. Pencarian semantik dan rekomendasi modern bekerja di atas kedekatan embedding ini, bukan kecocokan kata persis.'],
+    pts:['Bobot dipelajari dari data; aktivasi memberi non-linearitas.','Representasi berlapis: dari pola sederhana ke konsep abstrak.','Embedding membuat "kemiripan makna" bisa dihitung secara geometris.'],
+    terms:['Jaringan saraf','Embedding','Deep learning'] },
+  { t:'Transformer & attention', min:10,
+    p:['Transformer memproses teks sebagai urutan token — potongan subword. Mekanisme self-attention menimbang relevansi setiap token terhadap token lain, sehingga kata ganti bisa "melihat" acuannya meski berjauhan. Semua posisi diproses paralel, membuat pelatihan pada data masif menjadi efisien.',
+       'Context window adalah jumlah token maksimum yang bisa diperhatikan model sekaligus. Di luar jendela itu, model tidak "ingat" — informasi harus dimasukkan ulang atau diringkas. Memahami batas ini penting saat merancang prompt dan alur dokumen panjang.'],
+    pts:['Token = unit subword; biaya & batas konteks dihitung dalam token.','Attention menimbang relevansi antar-token secara paralel.','Context window terbatas: di luarnya model tidak punya akses.'],
+    terms:['Transformer','Attention','Token','Context window'] },
+  { t:'Model generatif & halusinasi', min:10,
+    p:['LLM dilatih memprediksi token berikutnya dari teks masif. Dari tujuan sederhana itu muncul kemampuan menulis, meringkas, dan menalar. Temperature mengatur sampling: rendah untuk jawaban konservatif dan konsisten, tinggi untuk variasi kreatif — sekaligus risiko yang lebih besar.',
+       'Karena model menghasilkan teks yang plausible, bukan mengambil fakta dari basis data terverifikasi, ia bisa berhalusinasi dengan gaya sangat meyakinkan. RAG mengurangi risiko ini: ambil dokumen relevan dari sumber pengetahuan, lalu minta model menjawab berdasarkan konteks tersebut dan menyebut sumbernya.'],
+    pts:['LLM = prediktor token berikutnya; kelancaran ≠ kebenaran.','Temperature menyeimbangkan konsistensi dan variasi.','RAG menambatkan jawaban pada dokumen yang bisa diperiksa.'],
+    terms:['LLM','Halusinasi','Temperature','RAG','Prompt'] },
+  { t:'Evaluasi & tanggung jawab', min:10,
+    p:['Menilai model generatif butuh rubrik, bukan kesan: siapkan contoh uji representatif, definisikan kriteria (kebenaran, kelengkapan, keamanan, gaya), dan nilai secara konsisten. Untuk klaim faktual penting, verifikasi ke sumber primer — gaya bahasa yang yakin bukan bukti apa pun.',
+       'Gunakan secara bertanggung jawab: jangan masukkan data pribadi atau rahasia ke layanan publik, waspadai bias keluaran, dan tempatkan manusia sebagai pengambil keputusan akhir untuk hal berisiko. Fine-tuning dan prompt yang baik membantu, tetapi tata kelola tetap menentukan.'],
+    pts:['Rubrik + contoh representatif lebih baik daripada kesan "terdengar bagus".','Verifikasi klaim penting ke sumber tepercaya; minta rujukan.','Privasi, bias, dan human-in-the-loop adalah bagian desain, bukan tambahan.'],
+    terms:['Fine-tuning','Prompt','Bias','Halusinasi','RAG'] },
+]},
+];
+const TOTAL_LESSONS = MODULES.reduce((n,m)=>n+m.lessons.length,0);
+
+const QUESTIONS = [
+{lv:0,q:'Manakah urutan hubungan yang tepat antara AI, machine learning, dan deep learning?',opts:['Deep learning adalah bagian dari machine learning, dan machine learning bagian dari AI','AI adalah bagian dari deep learning','Ketiganya adalah bidang yang tidak saling berkaitan','Machine learning adalah bagian dari deep learning'],a:0,ex:'AI adalah payung terbesar. Machine learning adalah pendekatan di dalam AI yang belajar dari data, dan deep learning adalah teknik ML berbasis jaringan saraf berlapis.'},
+{lv:0,q:'Sistem AI yang dipakai saat ini paling tepat digambarkan sebagai…',opts:['AI umum yang mampu mengerjakan tugas apa pun seperti manusia','AI sempit (narrow AI) yang dirancang untuk tugas tertentu','Program yang selalu benar karena berbasis komputer','Sistem yang memahami makna seperti manusia'],a:1,ex:'Semua AI yang ada sekarang adalah narrow AI: unggul pada tugas spesifik seperti menyaring spam atau merekomendasikan video, tetapi tidak memiliki pemahaman umum.'},
+{lv:0,q:'Apa yang membedakan machine learning dari pemrograman berbasis aturan biasa?',opts:['ML tidak membutuhkan data','Aturan ditulis satu per satu oleh programmer','ML mempelajari pola dari contoh data, bukan aturan yang ditulis manual','ML hanya berjalan di robot fisik'],a:2,ex:'Pada pemrograman biasa, manusia menulis aturan eksplisit. Pada ML, model menyimpulkan pola sendiri dari contoh — itulah sebabnya kualitas data sangat menentukan.'},
+{lv:0,q:'Dalam supervised learning, apa peran label pada data latih?',opts:['Menambah jumlah baris data','Menyembunyikan jawaban dari model','Mempercepat proses pelatihan secara ajaib','Menjadi jawaban benar yang dibandingkan dengan prediksi model'],a:3,ex:'Label adalah target yang ingin diprediksi. Model membandingkan prediksinya dengan label, lalu menyesuaikan parameter untuk memperkecil kesalahan.'},
+{lv:0,q:'Pernyataan mana yang paling tepat tentang keterbatasan AI saat ini?',opts:['AI bisa keliru dan mewarisi bias dari data latihnya','AI tidak mungkin salah jika datanya besar','AI selalu netral karena berupa matematika','AI memahami konteks budaya secara sempurna'],a:0,ex:'Model hanya mempelajari pola statistik dari data. Jika data mengandung bias atau celah, keluaran model bisa ikut bias atau salah — meski terdengar sangat meyakinkan.'},
+{lv:1,q:'Apa tanda paling khas sebuah model mengalami overfitting?',opts:['Skor data latih tinggi, tetapi skor data uji jauh lebih rendah','Skor latih dan uji sama-sama rendah','Model tidak pernah melihat data latih','Skor uji lebih tinggi daripada skor latih'],a:0,ex:'Overfitting terjadi saat model menghafal detail data latih, termasuk noise, sehingga gagal menggeneralisasi ke data baru. Celah skor latih–uji adalah sinyal utamanya.'},
+{lv:1,q:'Mengapa data uji harus dipisahkan dan tidak dipakai untuk memilih model?',opts:['Agar ukuran file data lebih kecil','Karena data uji tidak memiliki label','Agar estimasi kinerja pada data baru tetap jujur dan tidak bocor','Karena model tidak bisa membaca data uji'],a:2,ex:'Jika data uji ikut dipakai memilih model atau menyetel hyperparameter, model menjadi "terlatih" secara tidak langsung pada data itu. Estimasi kinerjanya jadi terlalu optimistis.'},
+{lv:1,q:'Manakah contoh data leakage dalam pipeline machine learning?',opts:['Membagi data sebelum menghitung statistik normalisasi','Menghitung statistik normalisasi dari seluruh data sebelum train–test split','Menggunakan stratified split','Menyimpan model ke disk setelah pelatihan'],a:1,ex:'Statistik seperti mean/std harus dihitung hanya dari data latih. Menghitungnya dari seluruh data membuat informasi data uji "bocor" ke proses pelatihan.'},
+{lv:1,q:'Untuk deteksi penyakit langka, mengapa recall sering lebih diprioritaskan daripada presisi?',opts:['Recall mengukur seberapa banyak kasus positif yang berhasil ditemukan, sehingga kasus yang terlewat berkurang','Recall selalu lebih tinggi daripada presisi','Presisi tidak bisa dihitung pada data medis','Recall membuat model berjalan lebih cepat'],a:0,ex:'Recall = TP/(TP+FN). Pada skrining penyakit, melewatkan kasus positif (false negative) jauh lebih berbahaya daripada beberapa alarm palsu yang bisa diperiksa lanjutan.'},
+{lv:1,q:'Manakah tugas yang paling cocok diselesaikan dengan unsupervised learning?',opts:['Memprediksi harga rumah dari riwayat berlabel','Mengelompokkan pelanggan menjadi segmen berdasarkan kemiripan perilaku tanpa label','Mengenali angka tulisan tangan dengan dataset berlabel','Menerjemahkan kalimat dengan korpus paralel'],a:1,ex:'Clustering seperti segmentasi pelanggan mencari struktur tersembunyi tanpa label. Tiga opsi lainnya adalah supervised learning karena memiliki target yang diketahui.'},
+{lv:1,q:'Apa tujuan regularisasi seperti L2 atau dropout?',opts:['Menambah jumlah parameter model','Membatasi kompleksitas efektif model agar lebih tahan overfitting','Menghapus kebutuhan data uji','Memperbesar learning rate secara otomatis'],a:1,ex:'Regularisasi memberi penalti atau gangguan yang mendorong model mempelajari pola yang lebih sederhana dan umum, bukan menghafal data latih.'},
+{lv:2,q:'Apa fungsi mekanisme attention pada arsitektur Transformer?',opts:['Mengompres gambar menjadi vektor','Menimbang seberapa relevan setiap token terhadap token lain dalam urutan','Mengurutkan token berdasarkan abjad','Menghapus token yang jarang muncul'],a:1,ex:'Self-attention menghitung bobot relevansi antar-token, sehingga model bisa menggabungkan informasi dari posisi yang berjauhan — misalnya menghubungkan kata ganti dengan acuannya.'},
+{lv:2,q:'Apa yang dimaksud dengan token pada model bahasa besar?',opts:['Kata utuh yang tidak pernah dipotong','Satuan teks (potongan kata/karakter) yang menjadi unit input dan output model','Nama lain untuk parameter model','Kunci akses untuk login API'],a:1,ex:'Tokenizer memecah teks menjadi subword. Satu kata bisa menjadi beberapa token; batas konteks dan biaya pemakaian biasanya dihitung dalam token, bukan kata.'},
+{lv:2,q:'Mengapa model bahasa bisa menghasilkan halusinasi — jawaban yang terdengar yakin tetapi salah?',opts:['Karena model sengaja berbohong','Karena koneksi internet model terputus','Karena model memprediksi teks yang plausible, bukan mengambil fakta dari basis data terverifikasi','Karena temperature selalu disetel nol'],a:2,ex:'LLM menghasilkan kelanjutan teks yang paling mungkin secara statistik. Tanpa mekanisme verifikasi, keluaran yang lancar dan percaya diri bisa saja tidak sesuai fakta.'},
+{lv:2,q:'Apa ide utama Retrieval-Augmented Generation (RAG)?',opts:['Melatih ulang model dari nol setiap ada pertanyaan','Mengambil dokumen relevan dari sumber pengetahuan, lalu menyertakannya sebagai konteks saat model menjawab','Menggabungkan dua LLM menjadi satu','Mengurangi jumlah parameter model'],a:1,ex:'RAG memisahkan pengetahuan dari model: retriever mencari potongan dokumen yang relevan, lalu generator menjawab berdasarkan konteks itu — mengurangi halusinasi dan memudahkan pembaruan pengetahuan.'},
+{lv:2,q:'Bagaimana cara paling tepat menilai klaim faktual dari keluaran model generatif?',opts:['Percaya jika gaya bahasanya meyakinkan','Mengulang prompt yang sama sekali','Memverifikasi klaim terhadap sumber tepercaya dan menguji dengan contoh representatif','Memilih jawaban yang paling panjang'],a:2,ex:'Kelancaran bahasa bukan indikator kebenaran. Gunakan rubrik evaluasi yang konsisten, uji kasus yang beragam, dan cek klaim penting ke sumber primer.'},
+{lv:2,q:'Apa efek menaikkan temperature saat generasi teks?',opts:['Keluaran menjadi lebih deterministik','Distribusi sampling diratakan sehingga keluaran lebih bervariasi dan lebih berisiko','Model menjadi lebih akurat secara fakta','Jumlah token konteks bertambah'],a:1,ex:'Temperature mengatur "keberanian" sampling: nilai rendah membuat model memilih token paling mungkin (konservatif), nilai tinggi memberi peluang lebih besar pada token tak terduga.'},
+];
+
+const GLOSSARY = [
+{t:'Artificial intelligence',lv:0,d:'Bidang yang membangun sistem untuk tugas yang menuntut kecerdasan: mengenali pola, memahami bahasa, dan mengambil keputusan.'},
+{t:'Attention',lv:2,d:'Mekanisme yang menimbang relevansi setiap token terhadap token lain, inti dari arsitektur Transformer.'},
+{t:'Bias',lv:0,d:'Kecenderungan sistematis yang merugikan kelompok atau kasus tertentu; sering diwarisi dari data latih yang timpang.'},
+{t:'Context window',lv:2,d:'Jumlah token maksimum yang dapat diperhatikan model sekaligus; di luar batas ini model tidak punya akses informasi.'},
+{t:'Data leakage',lv:1,d:'Masuknya informasi dari luar data latih ke proses pelatihan, membuat skor evaluasi tampak lebih bagus dari kenyataan.'},
+{t:'Dataset',lv:0,d:'Kumpulan contoh data yang dipakai untuk melatih, memvalidasi, atau menguji model.'},
+{t:'Deep learning',lv:0,d:'Bagian dari machine learning yang memakai jaringan saraf berlapis; unggul pada gambar, suara, dan teks.'},
+{t:'Early stopping',lv:1,d:'Menghentikan pelatihan saat kinerja pada data validasi mulai memburuk, untuk mencegah overfitting.'},
+{t:'Embedding',lv:2,d:'Representasi vektor dari kata, gambar, atau entitas sehingga hal yang mirip berdekatan dalam ruang vektor.'},
+{t:'Epoch',lv:1,d:'Satu putaran penuh proses pelatihan melewati seluruh data latih.'},
+{t:'Fine-tuning',lv:2,d:'Melanjutkan pelatihan model yang sudah ada dengan data khusus agar berperilaku sesuai domain atau tugas tertentu.'},
+{t:'Fitur',lv:1,d:'Representasi numerik dari data mentah yang menjadi input model; kualitas fitur sangat memengaruhi kinerja.'},
+{t:'Gradient descent',lv:1,d:'Algoritma yang memperbarui parameter model sedikit demi sedikit ke arah yang memperkecil loss.'},
+{t:'Halusinasi',lv:2,d:'Keluaran model generatif yang terdengar meyakinkan tetapi tidak sesuai fakta, karena model memprediksi teks plausible.'},
+{t:'Jaringan saraf',lv:0,d:'Susunan lapisan perhitungan dengan bobot yang dipelajari dari data; fondasi deep learning.'},
+{t:'Label',lv:0,d:'Jawaban benar yang dipasangkan dengan tiap contoh pada supervised learning, menjadi target prediksi model.'},
+{t:'Learning rate',lv:1,d:'Ukuran langkah pembaruan parameter saat pelatihan; terlalu besar tidak stabil, terlalu kecil lambat.'},
+{t:'LLM',lv:2,d:'Large Language Model — model bahasa besar yang dilatih memprediksi token berikutnya dari teks masif.'},
+{t:'Loss function',lv:1,d:'Fungsi yang mengukur seberapa jauh prediksi model dari target; pelatihan berusaha meminimalkannya.'},
+{t:'Machine learning',lv:0,d:'Pendekatan AI yang mempelajari pola dari contoh data, bukan dari aturan yang ditulis manual.'},
+{t:'Narrow AI',lv:0,d:'AI yang dirancang untuk tugas spesifik — semua AI yang dipakai saat ini termasuk kategori ini.'},
+{t:'Overfitting',lv:1,d:'Kondisi saat model menghafal data latih termasuk noise, sehingga gagal pada data baru.'},
+{t:'Presisi',lv:1,d:'Dari semua prediksi positif, seberapa banyak yang benar: TP/(TP+FP). Mengukur kualitas alarm.'},
+{t:'Prompt',lv:2,d:'Instruksi dan konteks yang diberikan kepada model generatif untuk mengarahkan keluarannya.'},
+{t:'RAG',lv:2,d:'Retrieval-Augmented Generation — mengambil dokumen relevan lalu menjadikannya konteks jawaban model.'},
+{t:'Recall',lv:1,d:'Dari semua kasus positif aktual, seberapa banyak yang ditemukan: TP/(TP+FN). Mengukur jangkauan temuan.'},
+{t:'Regularisasi',lv:1,d:'Teknik seperti L2 dan dropout yang membatasi kompleksitas efektif model agar tahan overfitting.'},
+{t:'Reinforcement learning',lv:1,d:'Agen belajar melalui coba-coba dari hadiah dan penalti yang diberikan sebuah lingkungan.'},
+{t:'Supervised learning',lv:0,d:'Belajar dari contoh berpasangan input–label untuk memprediksi target pada data baru.'},
+{t:'Temperature',lv:2,d:'Parameter sampling generasi teks: rendah = konservatif dan konsisten, tinggi = bervariasi dan berisiko.'},
+{t:'Token',lv:2,d:'Potongan subword yang menjadi unit input dan output model bahasa; satuan hitung konteks dan biaya.'},
+{t:'Transformer',lv:2,d:'Arsitektur jaringan saraf berbasis attention yang memproses semua posisi urutan secara paralel.'},
+{t:'Unsupervised learning',lv:1,d:'Mencari struktur tersembunyi — seperti cluster — dari data tanpa label.'},
+].sort((a,b)=>a.t.localeCompare(b.t,'id'));
+
+/* ---------------- STATE ---------------- */
+const KEY='ailab:v1';
+const store={
+  get(){ try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}} },
+  set(v){ try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){} }
+};
+const saved=store.get();
+const S={
+  view:'beranda', filter:'Semua level', mi:0, gq:'',
+  cfg:{scope:'all', mode:'latihan'},
+  done:new Set(Array.isArray(saved.done)?saved.done:[]),
+  hist:Array.isArray(saved.hist)?saved.hist:[],
+  ses:null, inQuiz:false,
+};
+const save=()=>store.set({done:[...S.done],hist:S.hist});
+const prog=()=>Math.round(S.done.size/TOTAL_LESSONS*100);
+const best=()=>S.hist.length?Math.max(...S.hist.map(h=>h.score)):null;
+const modDone=i=>MODULES[i].lessons.filter((_,j)=>S.done.has(i+'-'+j)).length;
+const nextModule=()=>MODULES.findIndex((_,i)=>modDone(i)<MODULES[i].lessons.length);
+const scopePool=s=>s==='all'?QUESTIONS:QUESTIONS.filter(q=>q.lv===+s);
+const scopeLabel=s=>s==='all'?'Semua level':LEVELS[+s].label;
+
+/* ---------------- TIMER ---------------- */
+let timerId=null;
+function syncTime(){
+  const s=S.ses;
+  if(s&&s.stamp){ s.elapsed+=Date.now()-s.stamp; s.stamp=null; }
+  if(timerId){ clearInterval(timerId); timerId=null; }
+}
+function startClock(){
+  const s=S.ses; if(!s||s.finished)return;
+  s.stamp=Date.now();
+  timerId=setInterval(()=>{
+    const el=$('#q-timer');
+    if(el&&s.stamp) el.textContent=fmtMS(s.elapsed+Date.now()-s.stamp);
+  },500);
+}
+
+/* ---------------- TOASTS ---------------- */
+function toast(msg,opt={}){
+  const box=$('#toasts');
+  const t=document.createElement('div');
+  t.className='toast'; t.setAttribute('role','status');
+  t.innerHTML=ic(opt.icon||'info')+`<span style="flex:1">${msg}</span>`;
+  if(opt.action){
+    const b=document.createElement('button');
+    b.textContent=opt.action.label;
+    b.onclick=()=>{ opt.action.fn(); kill(); };
+    t.appendChild(b);
+  }
+  box.appendChild(t);
+  const kill=()=>{ if(!t.parentNode)return; t.classList.add('out'); setTimeout(()=>t.remove(),260); };
+  setTimeout(kill, opt.action?6000:3800);
+  while(box.children.length>3) box.firstChild.remove();
+}
+
+/* ---------------- HEADER ---------------- */
+const NAVS=[['beranda','Beranda'],['jalur','Jalur Belajar'],['glosarium','Glosarium'],['assessment','Assessment']];
+function renderHeader(){
+  const cur=S.view==='materi'?'jalur':S.view;
+  $('#nav').innerHTML=NAVS.map(([v,l])=>
+    `<button data-action="nav" data-view="${v}" ${cur===v?'aria-current="page"':''}>${l}</button>`).join('');
+  updateChip();
+}
+function updateChip(){
+  const p=prog(), C=2*Math.PI*7;
+  $('#hdr-chip').innerHTML=
+    `<svg viewBox="0 0 20 20" aria-hidden="true"><circle class="ring-bg" cx="10" cy="10" r="7" fill="none" stroke-width="2.5"/><circle class="ring-fg" cx="10" cy="10" r="7" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p/100)}" transform="rotate(-90 10 10)"/></svg><b>${p}%</b><span class="lbl">progres</span>`;
+}
+
+/* ---------------- SHARED PIECES ---------------- */
+const lvlTag=lv=>`<span class="lvl" style="color:${LEVELS[lv].c}"><span class="dot" style="background:${LEVELS[lv].c}"></span>${LEVELS[lv].label}</span>`;
+const filterTabs=()=>['Semua level','Pemula','Menengah','Mahir'].map(f=>
+  `<button id="f-${esc(f).replace(/\s/g,'-')}" data-action="filter" data-f="${f}" aria-pressed="${S.filter===f}">${f}</button>`).join('');
+
+function moduleCard(m,i){
+  const dn=modDone(i), n=m.lessons.length;
+  const act=dn===0?'Mulai modul':dn<n?'Lanjut modul':'Ulas modul';
+  return `<article class="mod" data-action="open" data-i="${i}" data-reveal style="--d:${i*70}ms">
+    <div class="mod-top">
+      <span class="mod-ic" style="color:${LEVELS[m.lv].c}">${ic(m.icon)}</span>
+      ${lvlTag(m.lv)}
+    </div>
+    <p class="mod-tag">0${i+1} / ${m.tag}</p>
+    <h3>${m.title}</h3>
+    <p class="intro">${m.intro}</p>
+    <div class="mod-bar" aria-hidden="true"><i style="width:${dn/n*100}%"></i></div>
+    <div class="mod-foot">
+      <span class="meta">${ic('book')}${dn}/${n} materi&nbsp;·&nbsp;${ic('clock')}${m.time} mnt</span>
+      <button class="btn ghost sm" data-action="open" data-i="${i}">${act} ${ic('arrow-right','sm shift')}</button>
+    </div>
+  </article>`;
+}
+function curriculumSection(onHome){
+  const list=MODULES.map((m,i)=>({m,i})).filter(x=>S.filter==='Semua level'||S.filter===LEVELS[x.m.lv].label);
+  return `<section class="${onHome?'sec':''}" aria-label="Jalur belajar">
+    <p class="eyebrow" data-reveal>01 / KURIKULUM</p>
+    <div class="sec-head" data-reveal style="--d:60ms">
+      <div><h2>Jalur belajar</h2><p class="sub">Tiga level untuk membangun pemahaman AI, selangkah demi selangkah. Tandai tiap materi setelah dibaca.</p></div>
+      <div class="tabs" role="group" aria-label="Filter level">${filterTabs()}</div>
+    </div>
+    <div class="mods">${list.map(x=>moduleCard(x.m,x.i)).join('')}</div>
+  </section>`;
+}
+
+/* ---------------- VIEW: BERANDA ---------------- */
+function orbitSVG(){
+  const ell=[0,30,60,90,120,150].map(a=>`<ellipse rx="126" ry="51" transform="rotate(${a})" stroke-opacity=".55"/>`).join('');
+  const rings=[34,63,94,127].map(r=>`<circle r="${r}" stroke-opacity=".2"/>`).join('');
+  const nodes=[[126,0],[-64,-100],[63,105],[-102,45],[0,-126]].map(([x,y],i)=>
+    `<circle class="tw" style="animation-delay:${i*.8}s" cx="${x}" cy="${y}" r="4" fill="#dcfb86" stroke="none"/>`).join('');
+  return `<svg viewBox="0 0 440 310" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><pattern id="ogrid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#778943" stroke-opacity=".22"/></pattern></defs>
+    <rect width="440" height="310" fill="url(#ogrid)"/>
+    <g transform="translate(233 156)" fill="none" stroke="#d5fb83">
+      ${rings}
+      <circle class="spin-rev" r="149" stroke-opacity=".3" stroke-dasharray="3 6"/>
+      <g class="spin">${ell}</g>
+      <path d="M-158 0H158M0-151V151" stroke-opacity=".28"/>
+      ${nodes}
+      <path d="M-20 0H20M0-20V20" stroke-width="2"/>
+      <circle class="pulse" r="9" fill="#dcfb86" stroke="none"/>
+    </g>
+    <text x="14" y="298" fill="#98a08e" font-family="Space Mono,monospace" font-size="9" letter-spacing="2">AI-LAB / ORBIT-MAP v2</text>
+  </svg>`;
+}
+function viewBeranda(){
+  const nx=nextModule(), b=best();
+  const heroLabel=S.done.size===0?'Mulai belajar':nx===-1?'Ulangi materi':'Lanjut belajar';
+  return `<div class="view">
+    <section class="hero" id="hero" data-reveal>
+      <div class="hero-copy">
+        <p class="eyebrow">${ic('spark','sm')} PLATFORM BELAJAR AI</p>
+        <h1>Kuasai AI,<br><span>dari nol hingga mahir.</span></h1>
+        <p class="lead">Pelajari Artificial Intelligence secara bertahap — dari konsep dasar hingga AI generatif — lalu uji pemahamanmu dengan soal yang diacak tiap sesi.</p>
+        <div class="hero-cta">
+          <button class="btn pri big" data-action="open" data-i="${Math.max(0,nx)}">${heroLabel} ${ic('arrow-up-right','lift')}</button>
+          <button class="btn sec big" data-action="nav" data-view="assessment">Lihat assessment ${ic('arrow-right','shift')}</button>
+        </div>
+        <p class="hero-meta"><b>3</b> level <span>·</span> <b>${TOTAL_LESSONS}</b> materi <span>·</span> <b>${QUESTIONS.length}</b> soal uji <span>·</span> <b>${GLOSSARY.length}</b> istilah</p>
+      </div>
+      <div class="hero-orb" id="orb">${orbitSVG()}</div>
+    </section>
+
+    <section class="stats" aria-label="Ringkasan belajar" data-reveal style="--d:90ms">
+      <div class="stat">${ic('layers')}<div><p class="lbl">Modul tersedia</p><p class="val"><span data-count="3">0</span><small> / 03</small></p></div></div>
+      <div class="stat">${ic('chart')}<div><p class="lbl">Progres belajar</p><p class="val"><span data-count="${prog()}" data-suffix="%">0%</span></p></div></div>
+      <div class="stat">${ic('target')}<div><p class="lbl">Rekor skor</p><p class="val">${b===null?'—':`<span data-count="${b}" data-suffix="%">0%</span>`}</p></div></div>
+    </section>
+    <p class="flow" data-reveal style="--d:140ms"><b>Baca materi</b>${ic('arrow-right')}<b>Tandai selesai</b>${ic('arrow-right')}<b>Uji di assessment</b>${ic('arrow-right')}<b>Tinjau pembahasan</b></p>
+
+    ${curriculumSection(true)}
+
+    <section class="band" data-reveal>
+      <div>
+        <h2>Siap menguji pemahaman?</h2>
+        <p>Mode latihan memberi pembahasan tiap soal; mode ujian menilai di akhir dengan pewaktu.</p>
+        <p class="mono-note">${QUESTIONS.length} SOAL · 3 LEVEL · SOAL &amp; OPSI DIACAK TIAP SESI</p>
+      </div>
+      <button class="btn pri big" data-action="nav" data-view="assessment">${ic('flask')} Kerjakan assessment</button>
+    </section>
+    ${footerHTML()}
+  </div>`;
+}
+
+/* ---------------- VIEW: JALUR ---------------- */
+function viewJalur(){
+  return `<div class="view">
+    ${curriculumSection(false)}
+    <div class="jalur-foot" data-reveal>
+      <span>${S.done.size}/${TOTAL_LESSONS} MATERI SELESAI · ${prog()}%</span>
+      <button class="btn mute sm" data-action="reset-progress">${ic('trash','sm')} Atur ulang progres</button>
+    </div>
+    ${footerHTML()}
+  </div>`;
+}
+
+/* ---------------- VIEW: MATERI ---------------- */
+function viewMateri(){
+  const m=MODULES[S.mi], dn=modDone(S.mi);
+  const railMods=MODULES.map((mm,i)=>
+    `<button class="rail-mod ${i===S.mi?'on':''}" data-action="open" data-i="${i}">
+      <span class="dot" style="background:${LEVELS[mm.lv].c}"></span>${mm.title.split(' ')[0]==='Fondasi'?'Fondasi AI':mm.title.split(' & ')[0]}
+      <span class="fr">${modDone(i)}/${mm.lessons.length}</span>
+    </button>`).join('');
+  const railLes=m.lessons.map((l,j)=>{const id=S.mi+'-'+j;const on=S.done.has(id);
+    return `<button class="rail-les ${on?'done':''}" data-action="goto-lesson" data-id="${id}" data-rail="${id}">
+      <span class="rl-ic">${ic(on?'circle-check':'circle')}</span>${l.t}<span class="min">${l.min}′</span></button>`;}).join('');
+  const chips=m.lessons.map((l,j)=>{const id=S.mi+'-'+j;const on=S.done.has(id);
+    return `<button class="chip-les ${on?'done':''}" data-action="goto-lesson" data-id="${id}" data-chip="${id}">${ic(on?'check':'circle')}Materi ${j+1}</button>`;}).join('');
+  const lessons=m.lessons.map((l,j)=>{const id=S.mi+'-'+j;const on=S.done.has(id);
+    return `<article class="lesson" id="les-${id}" data-reveal style="--d:${j*60}ms">
+      <p class="eyebrow">MATERI 0${j+1} · ${l.min} MENIT</p>
+      <h2>${j+1}. ${l.t}</h2>
+      ${l.p.map(p=>`<p>${p}</p>`).join('')}
+      <ul class="points"><li class="pt">Poin kunci</li>${l.pts.map(p=>`<li>${p}</li>`).join('')}</ul>
+      <div class="terms"><span class="tl">Istilah</span>${l.terms.map(t=>`<button class="term" data-action="term" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+      <button class="mark ${on?'on':''}" data-action="mark" data-id="${id}" data-mark="${id}" aria-pressed="${on}">${on?ic('check')+'Selesai dibaca':ic('circle')+'Tandai selesai'}</button>
+    </article>`;}).join('');
+  return `<div class="view">
+    <button class="btn sec sm" data-action="nav" data-view="jalur">${ic('arrow-left','sm')} Jalur belajar</button>
+    <div class="mat-head" data-reveal>
+      <p class="eyebrow" style="color:${LEVELS[m.lv].c}"><span class="dot" style="background:${LEVELS[m.lv].c}"></span>${LEVELS[m.lv].label} / MODUL ${S.mi+1} DARI 3</p>
+      <h1 class="page-h1">${m.title}</h1>
+      <p class="page-sub">${m.intro}</p>
+      <div class="mat-meta">
+        <span>${ic('clock')} ${m.time} menit total</span>
+        <span>${ic('book')} ${m.lessons.length} materi</span>
+        <span id="mat-count">${dn}/${m.lessons.length} materi selesai</span>
+      </div>
+      <div class="mat-track" aria-hidden="true"><i id="mat-bar" style="width:${dn/m.lessons.length*100}%"></i></div>
+    </div>
+    <div class="chips">${chips}</div>
+    <div class="mat">
+      <aside class="rail" aria-label="Navigasi modul">
+        <p class="rail-t">Modul</p>${railMods}
+        <div class="rail-hr"></div>
+        <p class="rail-t">Di modul ini</p>${railLes}
+        <div class="rail-nav">
+          ${S.mi>0?`<button class="btn sec sm" data-action="open" data-i="${S.mi-1}" title="Modul sebelumnya">${ic('arrow-left','sm')}</button>`:''}
+          ${S.mi<2?`<button class="btn sec sm" data-action="open" data-i="${S.mi+1}" style="flex:1">Modul berikutnya ${ic('arrow-right','sm shift')}</button>`:`<button class="btn sec sm" data-action="nav" data-view="assessment" style="flex:1">Assessment ${ic('arrow-right','sm shift')}</button>`}
+        </div>
+      </aside>
+      <div>
+        ${lessons}
+        <div class="mat-end" data-reveal>
+          ${S.mi<2
+            ?`<button class="btn pri" data-action="open" data-i="${S.mi+1}">Modul berikutnya: ${MODULES[S.mi+1].title.split(' & ')[0]} ${ic('arrow-right','shift')}</button>`
+            :`<button class="btn pri" data-action="nav" data-view="assessment">${ic('flask')} Kerjakan assessment ${ic('arrow-right','shift')}</button>`}
+          <button class="btn sec" data-action="nav" data-view="jalur">Lihat semua modul</button>
+        </div>
+      </div>
+    </div>
+    ${footerHTML()}
+  </div>`;
+}
+
+/* ---------------- VIEW: GLOSARIUM ---------------- */
+function hl(text,q){
+  if(!q) return esc(text);
+  const lt=text.toLowerCase(), lq=q.toLowerCase();
+  let out='',i=0;
+  while(true){
+    const k=lt.indexOf(lq,i);
+    if(k<0){ out+=esc(text.slice(i)); break; }
+    out+=esc(text.slice(i,k))+'<mark>'+esc(text.slice(k,k+q.length))+'</mark>';
+    i=k+q.length;
+  }
+  return out;
+}
+function glossRows(){
+  const q=S.gq.trim();
+  const list=GLOSSARY.filter(g=>!q||g.t.toLowerCase().includes(q.toLowerCase())||g.d.toLowerCase().includes(q.toLowerCase()));
+  if(!list.length) return `<div class="gempty">${ic('search')}<p>Tidak ada istilah yang cocok dengan “${esc(q)}”.</p><button class="btn sec sm" data-action="glossary-clear">${ic('x','sm')} Bersihkan pencarian</button></div>`;
+  return list.map(g=>`<div class="grow">
+    <p class="gterm"><span class="dot" style="background:${LEVELS[g.lv].c}" title="${LEVELS[g.lv].label}"></span>${hl(g.t,q)}</p>
+    <p class="gdef">${hl(g.d,q)}</p>
+  </div>`).join('');
+}
+function viewGlosarium(){
+  const n=GLOSSARY.filter(g=>!S.gq.trim()||g.t.toLowerCase().includes(S.gq.trim().toLowerCase())||g.d.toLowerCase().includes(S.gq.trim().toLowerCase())).length;
+  return `<div class="view">
+    <p class="eyebrow" data-reveal>03 / REFERENSI</p>
+    <h1 class="page-h1" data-reveal style="--d:50ms">Glosarium</h1>
+    <p class="page-sub" data-reveal style="--d:90ms">${GLOSSARY.length} istilah kunci dari seluruh modul, diurutkan alfabetis. Klik istilah di halaman materi untuk langsung mencarinya di sini. Tekan <kbd>/</kbd> untuk fokus ke pencarian.</p>
+    <div class="gtools" data-reveal style="--d:130ms">
+      <div class="gsearch"><label class="sr" for="glossary-q">Cari istilah</label><input id="glossary-q" type="text" autocomplete="off" spellcheck="false" placeholder="Cari istilah… (mis. overfitting)" value="${esc(S.gq)}"></div>
+      <span class="gcount" id="glossary-count">${n} / ${GLOSSARY.length} ISTILAH</span>
+    </div>
+    <div class="glist" id="glossary-list" data-reveal style="--d:170ms">${glossRows()}</div>
+    ${footerHTML()}
+  </div>`;
+}
+function paintGlossary(){
+  const q=S.gq.trim();
+  const n=GLOSSARY.filter(g=>!q||g.t.toLowerCase().includes(q.toLowerCase())||g.d.toLowerCase().includes(q.toLowerCase())).length;
+  const l=$('#glossary-list'); if(l) l.innerHTML=glossRows();
+  const c=$('#glossary-count'); if(c) c.textContent=`${n} / ${GLOSSARY.length} ISTILAH`;
+}
+
+/* ---------------- ASSESSMENT ---------------- */
+function newSession(items,mode,label,scope){
+  return {items,idx:0,max:0,mode,label,scope,elapsed:0,stamp:null,finished:false,result:null};
+}
+function buildItems(pool){
+  return shuffle(pool).map(q=>({q,opts:shuffle(q.opts.map((_,i)=>i)),sel:null,checked:false}));
+}
+function startQuiz(){
+  const pool=scopePool(S.cfg.scope);
+  S.ses=newSession(buildItems(pool),S.cfg.mode,scopeLabel(S.cfg.scope),S.cfg.scope);
+  S.inQuiz=true; render(); window.scrollTo(0,0);
+}
+function exitQuiz(){ syncTime(); S.inQuiz=false; render(); window.scrollTo(0,0); }
+function finishQuiz(){
+  syncTime();
+  const s=S.ses, total=s.items.length;
+  const wrong=s.items.filter(it=>it.sel!==it.q.a);
+  const correct=total-wrong.length;
+  const unans=s.items.filter(it=>it.sel===null).length;
+  const score=Math.round(correct/total*100);
+  const perLv=LEVELS.map((_,lv)=>{
+    const g=s.items.filter(it=>it.q.lv===lv);
+    return {lv,total:g.length,ok:g.filter(it=>it.sel===it.q.a).length};
+  }).filter(x=>x.total>0);
+  const prevBest=best();
+  s.result={correct,total,score,unans,ms:s.elapsed,perLv,wrong};
+  s.finished=true;
+  S.hist.unshift({t:Date.now(),label:s.label,mode:s.mode,score,correct,total});
+  S.hist=S.hist.slice(0,24); save();
+  render(); window.scrollTo(0,0);
+  if(prevBest!==null&&score>prevBest) toast(`Rekor baru: ${score}% (sebelumnya ${prevBest}%).`,{icon:'award'});
+  else if(prevBest===null) toast(`Percobaan pertama tercatat. Rekor: ${score}%.`,{icon:'award'});
+}
+function retryWrong(){
+  const w=S.ses.result.wrong;
+  S.ses=newSession(w.map(it=>({q:it.q,opts:shuffle(it.q.opts.map((_,i)=>i)),sel:null,checked:false})),'latihan','Soal salah','wrong');
+  S.inQuiz=true; render(); window.scrollTo(0,0);
+}
+function primaryQuiz(){
+  const s=S.ses; if(!s||s.finished)return;
+  const it=s.items[s.idx], last=s.idx===s.items.length-1;
+  if(s.mode==='latihan'){
+    if(it.sel===null)return;
+    if(!it.checked){ it.checked=true; s.max=Math.max(s.max,s.idx); render({keep:true}); return; }
+    if(last){ finishQuiz(); return; }
+    s.idx++; s.max=Math.max(s.max,s.idx); render(); scrollQuizTop();
+  }else{
+    if(last){ finishQuiz(); return; }
+    if(it.sel===null)return;
+    s.idx++; s.max=Math.max(s.max,s.idx); render(); scrollQuizTop();
+  }
+}
+function scrollQuizTop(){ const el=$('#q-top'); if(el) el.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'}); }
+
+function assessmentLanding(){
+  const b=best(), pool=scopePool(S.cfg.scope);
+  const last=S.hist[0];
+  const resume=S.ses&&!S.ses.finished?`<div class="resume" data-reveal>
+      ${ic('info')}<span class="grow-txt">Sesi <b>${S.ses.label}</b> (${S.ses.mode}) sedang berjalan — soal ${S.ses.idx+1}/${S.ses.items.length}.</span>
+      <button class="btn pri sm" data-action="quiz-resume">${ic('play','sm')} Lanjutkan</button>
+      <button class="btn mute sm" data-action="quiz-discard">${ic('x','sm')} Buang</button>
+    </div>`:'';
+  const histRows=S.hist.slice(0,4).map(h=>{
+    const cls=h.score>=80?'good':h.score>=50?'mid':'low';
+    return `<div class="hist-row"><span class="hd">${fmtDate(h.t)}</span><span class="hl">${esc(h.label)} <small>· ${h.mode}</small></span><span class="hs ${cls}">${h.score}%</span></div>`;
+  }).join('');
+  return `<div class="view">
+    <p class="eyebrow" data-reveal>02 / UJI PEMAHAMAN</p>
+    <h1 class="page-h1" data-reveal style="--d:50ms">Assessment AI</h1>
+    <p class="page-sub" data-reveal style="--d:90ms">${QUESTIONS.length} soal pilihan ganda dari tiga level. Soal dan urutan opsi diacak setiap sesi, jadi mengulang benar-benar menguji pemahaman — bukan hafalan posisi jawaban.</p>
+    <div class="as">
+      <div data-reveal style="--d:130ms">
+        ${resume}
+        <p class="cfg-t">Cakupan soal</p>
+        <div class="tabs" role="group" aria-label="Cakupan soal">
+          ${[['all','Semua level'],['0','Pemula'],['1','Menengah'],['2','Mahir']].map(([v,l])=>
+            `<button id="sc-${v}" data-action="scope" data-s="${v}" aria-pressed="${S.cfg.scope===v}">${l}<span class="cnt">${scopePool(v).length}</span></button>`).join('')}
+        </div>
+        <p class="cfg-t">Mode</p>
+        <div class="modes">
+          <label class="mode"><input class="sr" type="radio" name="qmode" value="latihan" ${S.cfg.mode==='latihan'?'checked':''}>
+            ${ic('zap')}<span><b>Latihan</b><small>Pembahasan muncul setelah tiap jawaban. Tanpa tekanan waktu — cocok sambil belajar.</small></span><span class="radio"></span></label>
+          <label class="mode"><input class="sr" type="radio" name="qmode" value="ujian" ${S.cfg.mode==='ujian'?'checked':''}>
+            ${ic('clock')}<span><b>Ujian</b><small>Skor dan pembahasan di akhir, dengan pewaktu. Bebas maju-mundur antar soal.</small></span><span class="radio"></span></label>
+        </div>
+        <div class="as-start">
+          <button class="btn pri big" data-action="quiz-start">${ic('play')} Mulai ${S.cfg.mode} · ${pool.length} soal</button>
+          <span class="as-hint"><kbd>1</kbd>–<kbd>4</kbd> pilih · <kbd>Enter</kbd> lanjut · <kbd>Esc</kbd> keluar</span>
+        </div>
+      </div>
+      <aside class="rec" data-reveal style="--d:180ms" aria-label="Rekor assessment">
+        <p class="rec-t">Rekor kamu</p>
+        <p class="rec-best">${b===null?'—':b+'<small>%</small>'}</p>
+        <div class="rec-rows">
+          <div><span>Percobaan</span><b>${S.hist.length}</b></div>
+          <div><span>Terakhir</span><b>${last?last.score+'% · '+esc(last.label):'—'}</b></div>
+        </div>
+        <div class="rec-hr"></div>
+        <p class="rec-t" style="margin-bottom:6px">Riwayat terbaru</p>
+        ${S.hist.length?`<div class="hist">${histRows}</div>`:`<p class="rec-empty">Belum ada percobaan. Mulai sesi pertamamu — hasilnya akan tercatat di sini dan tersimpan di perangkat ini.</p>`}
+      </aside>
+    </div>
+    ${footerHTML()}
+  </div>`;
+}
+
+function quizScreen(){
+  const s=S.ses, it=s.items[s.idx], q=it.q, n=s.items.length, last=s.idx===n-1;
+  const answered=s.items.filter(x=>x.sel!==null).length;
+  const unans=n-answered;
+  const locked=s.mode==='latihan'&&it.checked;
+  const dots=s.items.map((x,i)=>{
+    let cls=i===s.idx?'cur':'';
+    if(s.mode==='latihan'&&x.checked) cls+=x.sel===x.q.a?' good':' bad';
+    else if(x.sel!==null) cls+=' ans';
+    const dis=s.mode==='latihan'&&i>s.max;
+    return `<button class="${cls}" data-action="quiz-jump" data-i="${i}" ${dis?'disabled':''} aria-label="Soal ${i+1}">${i+1}</button>`;
+  }).join('');
+  const opts=it.opts.map((oi,pos)=>{
+    const sel=it.sel===oi;
+    let cls='',icon='circle';
+    if(sel){icon='circle-check';}
+    if(locked){
+      if(oi===q.a){cls='good';icon='circle-check';}
+      else if(sel){cls='bad';icon='circle-x';}
+      else cls='dim';
+    }
+    return `<label class="opt ${cls} ${locked?'lock':''}">
+      <input class="sr" type="radio" name="qopt" id="opt-${s.idx}-${pos}" data-pos="${pos}" ${sel?'checked':''} ${locked?'disabled':''}>
+      <span class="key">${'ABCD'[pos]}</span><span class="txt">${esc(q.opts[oi])}</span>
+      <span class="st">${ic(icon)}</span></label>`;
+  }).join('');
+  const good=it.sel===q.a;
+  const explain=locked?`<div class="explain ${good?'':'bad'}">
+      <p class="xt">${ic(good?'circle-check':'circle-x','sm')} ${good?'Benar':'Belum tepat'} — pembahasan</p>
+      ${good?'':`<p class="ans-line">Jawaban benar: <b>${esc(q.opts[q.a])}</b></p>`}
+      <p>${esc(q.ex)}</p>
+    </div>`:'';
+  let primary;
+  if(s.mode==='latihan'){
+    if(it.sel===null) primary=`<button class="btn pri" disabled>Pilih jawaban</button>`;
+    else if(!it.checked) primary=`<button class="btn pri" data-action="quiz-check">${ic('check')} Periksa jawaban</button>`;
+    else primary=`<button class="btn pri" data-action="quiz-next">${last?'Lihat hasil':'Lanjut'} ${ic('arrow-right','shift')}</button>`;
+  }else{
+    primary=last
+      ?`<button class="btn pri" data-action="quiz-finish">${ic('flask')} Selesaikan &amp; lihat skor${unans?` (${unans} kosong)`:''}</button>`
+      :`<button class="btn pri" data-action="quiz-next" ${it.sel===null?'disabled':''}>Soal berikutnya ${ic('arrow-right','shift')}</button>`;
+  }
+  return `<div class="view"><div class="quiz">
+    <div class="q-top" id="q-top">
+      <button class="btn mute sm" data-action="quiz-exit">${ic('x','sm')} Keluar</button>
+      <span class="pos">SOAL ${String(s.idx+1).padStart(2,'0')} / ${String(n).padStart(2,'0')}</span>
+      <span class="q-mode">${s.mode==='ujian'?`${ic('clock')}<b id="q-timer">${fmtMS(s.elapsed)}</b>`:`${ic('zap')}Latihan`}</span>
+    </div>
+    <div class="q-track" aria-hidden="true"><i style="width:${answered/n*100}%"></i></div>
+    <div class="dots" role="group" aria-label="Navigasi soal">${dots}</div>
+    <fieldset class="q-card" style="border:0">
+      <legend class="q-lvl" style="color:${LEVELS[q.lv].c}"><span class="dot" style="background:${LEVELS[q.lv].c}"></span>${LEVELS[q.lv].label} · ${esc(s.label)}</legend>
+      <p class="q-text">${esc(q.q)}</p>
+      <div class="opts">${opts}</div>
+    </fieldset>
+    ${explain}
+    <div class="q-foot">
+      ${s.mode==='ujian'?`<button class="btn sec" data-action="quiz-prev" ${s.idx===0?'disabled':''}>${ic('arrow-left','sm')} Sebelumnya</button>`:''}
+      <span class="sp"></span>
+      <span class="q-hint"><kbd>1</kbd>–<kbd>4</kbd> pilih · <kbd>Enter</kbd> lanjut</span>
+      ${s.mode==='ujian'&&!last&&it.sel===null?`<button class="btn sec" data-action="quiz-next">Lewati ${ic('chevron-right','sm')}</button>`:''}
+      ${primary}
+      ${s.mode==='ujian'&&unans>0&&last?`<p class="q-note">${ic('info','sm')} ${unans} soal belum dijawab — soal kosong dihitung salah.</p>`:''}
+    </div>
+  </div>${footerHTML()}</div>`;
+}
+
+function resultScreen(){
+  const s=S.ses, r=s.result;
+  const col=r.score>=80?'var(--acid)':r.score>=50?'var(--warn)':'var(--bad)';
+  const verdict=r.score>=80?'Tuntas — fondasi kamu kuat.':r.score>=50?'Hampir sampai — tinjau soal yang salah.':'Perlu latihan lagi — baca ulang materi, lalu coba ulang.';
+  const C=2*Math.PI*54;
+  const bars=r.perLv.map(x=>`<div class="lvbar">
+      <span class="ln"><span class="dot" style="background:${LEVELS[x.lv].c}"></span>${LEVELS[x.lv].label}</span>
+      <span class="tr"><i style="width:0%" data-w="${x.ok/x.total*100}" data-bar></i></span>
+      <span class="ct">${x.ok}/${x.total}</span>
+    </div>`).join('');
+  const review=s.items.map((it,i)=>{
+    const ok=it.sel===it.q.a;
+    return `<details class="rev" name="rev">
+      <summary><span class="ri ${ok?'ok':'no'}">${ic(ok?'circle-check':'circle-x')}</span><span class="qn">${String(i+1).padStart(2,'0')}</span><span class="qt">${esc(it.q.q)}</span>${ic('chevron-down','chev')}</summary>
+      <div class="rev-body">
+        <p class="ra ${ok?'ok':'no'}"><span class="tag">Jawabanmu</span>${it.sel===null?'(tidak dijawab)':esc(it.q.opts[it.sel])}</p>
+        ${ok?'':`<p class="ra ok"><span class="tag">Kunci</span>${esc(it.q.opts[it.q.a])}</p>`}
+        <p class="ex">${esc(it.q.ex)}</p>
+      </div>
+    </details>`;
+  }).join('');
+  return `<div class="view"><div class="res">
+    <p class="eyebrow" data-reveal>02 / HASIL ASESSMENT</p>
+    <div class="res-grid" role="status" data-reveal style="--d:60ms">
+      <div class="ring-wrap">
+        <svg viewBox="0 0 160 160" aria-hidden="true">
+          <circle class="ring-bg" cx="80" cy="80" r="54" fill="none" stroke-width="9"/>
+          <circle class="ring-fg" id="res-ring" cx="80" cy="80" r="54" fill="none" stroke-width="9" stroke-linecap="round" stroke="${col}" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-offset="${C*(1-r.score/100)}"/>
+        </svg>
+        <div class="ring-c"><span class="pc" style="color:${col}"><span data-count="${r.score}" data-suffix="%">0%</span></span><span class="pl">SKOR</span></div>
+      </div>
+      <div class="res-info">
+        <h2>${verdict}</h2>
+        <p class="res-line">${r.correct} dari ${r.total} jawaban benar${r.unans?` · ${r.unans} kosong`:''} · <span class="mono">${esc(s.label)} · ${s.mode} · ${fmtMS(r.ms)}</span></p>
+        <div class="lvbars">${bars}</div>
+      </div>
+    </div>
+    <div class="res-cta" data-reveal style="--d:120ms">
+      ${r.wrong.length?`<button class="btn sec" data-action="quiz-retry-wrong">${ic('retry')} Ulangi soal salah (${r.wrong.length})</button>`:''}
+      <button class="btn pri" data-action="quiz-new">${ic('flask')} Sesi baru</button>
+      ${r.score<80?`<button class="btn sec" data-action="nav" data-view="jalur">${ic('book')} Kembali ke materi</button>`:''}
+    </div>
+    <p class="rev-t" data-reveal>Tinjau jawaban · ${r.total} soal</p>
+    <div data-reveal style="--d:80ms">${review}</div>
+    ${footerHTML()}
+  </div></div>`;
+}
+function viewAssessment(){
+  if(S.ses&&S.ses.finished) return resultScreen();
+  if(S.ses&&S.inQuiz) return quizScreen();
+  return assessmentLanding();
+}
+
+/* ---------------- FOOTER ---------------- */
+function footerHTML(){
+  return `<footer class="footer">
+    <span class="fb">${ic('spark')} AI Lab <span style="font-weight:400;color:var(--tx3)">— belajar AI bertahap, dari nol hingga mahir.</span></span>
+    <span class="fn">PROGRES &amp; RIWAYAT TERSIMPAN LOKAL DI PERANGKAT INI</span>
+  </footer>`;
+}
+
+/* ---------------- MARK LESSON (targeted DOM update) ---------------- */
+function toggleDone(id){
+  const on=S.done.has(id);
+  on?S.done.delete(id):S.done.add(id); save();
+  const b=$(`[data-mark="${id}"]`);
+  if(b){ b.classList.toggle('on',!on); b.setAttribute('aria-pressed',String(!on));
+    b.innerHTML=!on?ic('check')+'Selesai dibaca':ic('circle')+'Tandai selesai'; }
+  const r=$(`[data-rail="${id}"]`);
+  if(r){ r.classList.toggle('done',!on); r.querySelector('.rl-ic').innerHTML=ic(!on?'circle-check':'circle'); }
+  const c=$(`[data-chip="${id}"]`);
+  if(c){ c.classList.toggle('done',!on); c.innerHTML=ic(!on?'check':'circle')+`Materi ${+id.split('-')[1]+1}`; }
+  const mi=+id.split('-')[0], dn=modDone(mi), n=MODULES[mi].lessons.length;
+  const bar=$('#mat-bar'); if(bar) bar.style.width=(dn/n*100)+'%';
+  const lbl=$('#mat-count'); if(lbl) lbl.textContent=`${dn}/${n} materi selesai`;
+  const fr=$$('.rail-mod')[mi]; if(fr) fr.querySelector('.fr').textContent=`${dn}/${n}`;
+  updateChip();
+  if(!on&&dn===n){
+    toast(`Modul “${MODULES[mi].title}” selesai dibaca.`,{icon:'award',action:mi<2
+      ?{label:'Modul berikutnya',fn:()=>openMod(mi+1)}
+      :{label:'Kerjakan assessment',fn:()=>go('assessment')}});
+  }
+}
+
+/* ---------------- RENDER ---------------- */
+let lastView=null, revealIO=null, railIO=null;
+function render(opt={}){
+  const y=window.scrollY;
+  const focusId=document.activeElement&&document.activeElement.id;
+  syncTime();
+  renderHeader();
+  const main=$('#konten');
+  const fn={beranda:viewBeranda,jalur:viewJalur,materi:viewMateri,glosarium:viewGlosarium,assessment:viewAssessment}[S.view];
+  main.innerHTML=fn();
+  if(S.view!==lastView){
+    const v=main.firstElementChild;
+    if(v&&!RM){ v.style.animation='none'; void v.offsetWidth; v.style.animation=''; }
+  }
+  lastView=S.view;
+  setupReveals();
+  setupRail();
+  setupParallax();
+  if(S.view==='assessment'&&S.ses&&!S.ses.finished&&S.inQuiz) startClock();
+  if(S.view==='assessment'&&S.ses&&S.ses.finished){
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      const ring=$('#res-ring'); if(ring) ring.style.strokeDashoffset=ring.dataset.offset;
+      $$('[data-bar]').forEach(b=>b.style.width=b.dataset.w+'%');
+    }));
+  }
+  if(opt.keep){ window.scrollTo(0,y); if(focusId){ const el=document.getElementById(focusId); if(el) el.focus({preventScroll:true}); } }
+}
+function setupReveals(){
+  if(revealIO) revealIO.disconnect();
+  const els=$$('[data-reveal]');
+  if(RM||!('IntersectionObserver' in window)){ els.forEach(e=>{e.classList.add('in'); runCounters(e);}); return; }
+  revealIO=new IntersectionObserver(entries=>{
+    entries.forEach(x=>{ if(x.isIntersecting){ x.target.classList.add('in'); runCounters(x.target); revealIO.unobserve(x.target); } });
+  },{threshold:.1,rootMargin:'0px 0px -20px'});
+  els.forEach(e=>revealIO.observe(e));
+}
+function runCounters(scope){
+  scope.querySelectorAll('[data-count]').forEach(el=>{
+    if(el.dataset.ran)return; el.dataset.ran='1';
+    const target=+el.dataset.count, suf=el.dataset.suffix||'';
+    if(RM||target===0){ el.textContent=target+suf; return; }
+    const t0=performance.now(), dur=750;
+    const step=t=>{ const p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,3);
+      el.textContent=Math.round(target*e)+suf; if(p<1)requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+}
+function setupRail(){
+  if(railIO){ railIO.disconnect(); railIO=null; }
+  if(S.view!=='materi'||!('IntersectionObserver' in window))return;
+  railIO=new IntersectionObserver(es=>{
+    es.forEach(x=>{ if(x.isIntersecting){
+      const id=x.target.id.replace('les-','');
+      $$('.rail-les').forEach(l=>l.classList.toggle('active',l.dataset.rail===id));
+    }});
+  },{rootMargin:'-40% 0px -55% 0px'});
+  $$('.lesson').forEach(l=>railIO.observe(l));
+}
+function setupParallax(){
+  if(!FINE||RM||S.view!=='beranda')return;
+  const hero=$('#hero'), orb=$('#orb'); if(!hero||!orb)return;
+  hero.addEventListener('mousemove',e=>{
+    const r=hero.getBoundingClientRect();
+    orb.style.setProperty('--px',((e.clientX-r.left)/r.width-.5).toFixed(3));
+    orb.style.setProperty('--py',((e.clientY-r.top)/r.height-.5).toFixed(3));
+  });
+  hero.addEventListener('mouseleave',()=>{ orb.style.setProperty('--px',0); orb.style.setProperty('--py',0); });
+}
+
+/* ---------------- NAVIGATION ---------------- */
+function go(view){
+  if(S.view==='assessment') syncTime();
+  if(view==='assessment') S.inQuiz=false;
+  S.view=view; render(); window.scrollTo(0,0);
+}
+function openMod(i){ S.mi=i; S.view='materi'; render(); window.scrollTo(0,0); }
+
+/* ---------------- EVENTS ---------------- */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-action]'); if(!t)return;
+  const a=t.dataset.action;
+  switch(a){
+    case 'nav': go(t.dataset.view); break;
+    case 'open': openMod(+t.dataset.i); break;
+    case 'filter': S.filter=t.dataset.f; render({keep:true}); break;
+    case 'mark': toggleDone(t.dataset.id); break;
+    case 'goto-lesson': { const el=$('#les-'+t.dataset.id); if(el) el.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'}); break; }
+    case 'term': S.gq=t.dataset.t; go('glosarium'); { const inp=$('#glossary-q'); if(inp){inp.focus({preventScroll:true}); inp.setSelectionRange(inp.value.length,inp.value.length);} } break;
+    case 'glossary-clear': S.gq=''; render({keep:true}); $('#glossary-q')?.focus({preventScroll:true}); break;
+    case 'reset-progress': {
+      const snap=[...S.done];
+      if(!snap.length){ toast('Belum ada progres untuk direset.',{icon:'info'}); break; }
+      S.done.clear(); save(); render({keep:true});
+      toast('Progres belajar direset.',{icon:'trash',action:{label:'Urungkan',fn:()=>{ S.done=new Set(snap); save(); render({keep:true}); toast('Progres dipulihkan.',{icon:'check'}); }}});
+      break; }
+    case 'scope': S.cfg.scope=t.dataset.s; render({keep:true}); break;
+    case 'quiz-start': startQuiz(); break;
+    case 'quiz-resume': S.inQuiz=true; render(); window.scrollTo(0,0); break;
+    case 'quiz-discard': syncTime(); S.ses=null; S.inQuiz=false; render({keep:true}); toast('Sesi dibuang.',{icon:'x'}); break;
+    case 'quiz-exit': exitQuiz(); toast('Sesi dijeda — lanjutkan kapan saja dari halaman assessment.',{icon:'info'}); break;
+    case 'quiz-check': case 'quiz-next': case 'quiz-finish': primaryQuiz(); break;
+    case 'quiz-prev': { const s=S.ses; if(s&&s.idx>0){ s.idx--; render(); scrollQuizTop(); } break; }
+    case 'quiz-jump': { const s=S.ses; if(s){ s.idx=+t.dataset.i; s.max=Math.max(s.max,s.idx); render(); scrollQuizTop(); } break; }
+    case 'quiz-new': syncTime(); S.ses=null; S.inQuiz=false; render(); window.scrollTo(0,0); break;
+    case 'quiz-retry-wrong': retryWrong(); break;
+  }
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.name==='qopt'&&S.ses&&!S.ses.finished){
+    const it=S.ses.items[S.ses.idx];
+    if(S.ses.mode==='latihan'&&it.checked)return;
+    it.sel=it.opts[+t.dataset.pos];
+    render({keep:true});
+    const el=document.getElementById(`opt-${S.ses.idx}-${t.dataset.pos}`);
+    if(el) el.focus({preventScroll:true});
+  }
+  if(t.name==='qmode'){ S.cfg.mode=t.value; render({keep:true}); }
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='glossary-q'){ S.gq=e.target.value; paintGlossary(); }
+});
+document.addEventListener('keydown',e=>{
+  const tag=e.target.tagName;
+  if(e.target.id==='glossary-q'&&e.key==='Escape'){ S.gq=''; e.target.value=''; paintGlossary(); return; }
+  if(e.key==='/'&&S.view==='glosarium'&&e.target.id!=='glossary-q'){ e.preventDefault(); $('#glossary-q')?.focus(); return; }
+  if(S.view!=='assessment'||!S.ses||S.ses.finished||!S.inQuiz)return;
+  const typing=(tag==='INPUT'&&e.target.type!=='radio')||tag==='TEXTAREA';
+  if(typing)return;
+  const s=S.ses, it=s.items[s.idx];
+  if(/^[1-4]$/.test(e.key)){
+    e.preventDefault();
+    const pos=+e.key-1;
+    if(pos<it.opts.length&&!(s.mode==='latihan'&&it.checked)){
+      it.sel=it.opts[pos]; render({keep:true});
+      document.getElementById(`opt-${s.idx}-${pos}`)?.focus({preventScroll:true});
+    }
+  }else if(e.key==='Enter'){
+    if(['BUTTON','A','SUMMARY'].includes(tag))return;
+    e.preventDefault(); primaryQuiz();
+  }else if(e.key==='ArrowRight'&&s.mode==='ujian'&&s.idx<s.items.length-1){
+    s.idx++; s.max=Math.max(s.max,s.idx); render(); scrollQuizTop();
+  }else if(e.key==='ArrowLeft'&&s.mode==='ujian'&&s.idx>0){
+    s.idx--; render(); scrollQuizTop();
+  }else if(e.key==='Escape'){
+    exitQuiz(); toast('Sesi dijeda — lanjutkan dari halaman assessment.',{icon:'info'});
+  }
+});
+window.addEventListener('beforeunload',syncTime);
+
+/* ---------------- INIT ---------------- */
+render();
+</script>
+</body>
+</html>
